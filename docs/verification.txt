@@ -1,0 +1,11 @@
+Passed ZIP, HTML equality, syntax and 4-byte alignment
+4c31e6b1e6f5177145d2852dced6d0637df31c251131ddca103e0bc21b6a3c9d Kaplan-Mobile-V10.html
+dca062936929539c610b6072915f6b8d2987879456632e6214f70f2ad89fb51b Kaplan-V10-Test.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
