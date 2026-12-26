@@ -1,4 +1,4 @@
-<!DOCTYPE html><html dir=rtl lang=he><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>לילה בקפלן • 11</title><link rel=manifest href=manifest.webmanifest><link rel=icon href=icon-192.png><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#05070a"><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><meta name=apple-mobile-web-app-title content="קפלן"><script>if('serviceWorker'in navigator&&location.protocol!=='file:'){const s=navigator.serviceWorker;if(s.controller)fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{const n=(/kaplan-[\w.-]+/.exec(t)||[])[0],l=await caches.keys(),h=document.getElementById('hud');if(!n||l.includes(n)||h&&!h.hidden||sessionStorage.getItem('fresh')===n)return;sessionStorage.setItem('fresh',n);for(const k of l)if(k.startsWith('kaplan-'))await caches.delete(k);await(await s.getRegistration())?.unregister();location.reload()}).catch(()=>{});addEventListener('load',()=>s.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}</script><meta name="claude:search" content="לילה בקפלן: משחק תלת־ממד בדפדפן, סימולציה של הפגנת לילה בצומת קפלן בתל אביב. מסתובבים ברחוב בין קהל עם דגלים, מפקדים על צוותים, ויש הדגמה עם מד ביצועים. תרחיש בדיוני. 3D night street game, WebGL.">
+<!DOCTYPE html><html dir=rtl lang=he><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>לילה בקפלן • 11</title><link rel=manifest href=manifest.webmanifest><link rel=icon href=icon-192.png><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#05070a"><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><meta name=apple-mobile-web-app-title content="קפלן"><script>if('serviceWorker'in navigator&&location.protocol!=='file:'){const s=navigator.serviceWorker;if(s.controller)fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{const n=(/kaplan-[\w.-]+/.exec(t)||[])[0],l=await caches.keys(),h=document.getElementById('hud');const age=q=>+(/-(\d{8,})-/.exec(q||'')||[])[1]||0;if(!n||l.includes(n)||l.some(q=>q.startsWith('kaplan-')&&age(q)>age(n))||h&&!h.hidden||sessionStorage.getItem('fresh')===n)return;sessionStorage.setItem('fresh',n);for(const k of l)if(k.startsWith('kaplan-'))await caches.delete(k);await(await s.getRegistration())?.unregister();location.reload()}).catch(()=>{});addEventListener('load',()=>s.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}</script><meta name="claude:search" content="לילה בקפלן: משחק תלת־ממד בדפדפן, סימולציה של הפגנת לילה בצומת קפלן בתל אביב. מסתובבים ברחוב בין קהל עם דגלים, מפקדים על צוותים, ויש הדגמה עם מד ביצועים. תרחיש בדיוני. 3D night street game, WebGL.">
 <style>
 *{box-sizing:border-box;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#05070a;color:#fff;font:15px "Heebo",Arial,"Noto Sans Hebrew",sans-serif;overflow:hidden}#c{display:block;width:100vw;height:100dvh}[hidden]{display:none!important}
@@ -33,7 +33,10 @@ body.bare>*:not(#c){visibility:hidden!important}
 #keys{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:7px 14px;max-width:min(92vw,900px);padding:10px 18px;border-radius:14px;background:#0a0e13d8;color:#c9d3da;font-size:14px;direction:rtl;z-index:8;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}#keys.on{opacity:1;visibility:visible}#keys span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#keys kbd{font:600 13px Heebo,Arial;color:#fff;background:#ffffff1c;border-radius:6px;padding:2px 8px;direction:ltr}
 body.desk #say{counter-reset:n}body.desk #say button,body.desk #mic .lines button{counter-increment:n;position:relative}body.desk #mic .lines{counter-reset:n}body.desk #say button:after,body.desk #mic .lines button:after{content:counter(n);position:absolute;inset-inline-start:8px;top:7px;min-width:17px;font:700 11px/17px Heebo,Arial;color:#0a0e13;background:#ffffffb8;border-radius:5px;text-align:center}body.desk #mic .lines button{padding-inline-start:36px}body.desk #mic .lines button:after{top:50%;margin-top:-9px}
 
-#subs div:not(.note){background:#070b1094;border-radius:10px;padding:4px 14px 5px;box-shadow:0 0 14px 4px #070b1066}#ride.live.aside{opacity:0;pointer-events:none}
+#subs div:not(.note){background:#070b1094;border-radius:10px;padding:4px 14px 5px;box-shadow:0 0 14px 4px #070b1066}
+/* getting off the motorcycle is a blink, not a cut */
+#blink{position:fixed;inset:0;z-index:2;background:#04060a;opacity:0;pointer-events:none;transition:opacity .42s}#blink.on{opacity:1;transition:opacity .17s}
+#ride.live.aside{opacity:0;pointer-events:none}
 /* a phone is held sideways: upright there is only the request to turn it. The same condition is asked in desk.js */
 #turn{display:none}
 @media(orientation:portrait) and (pointer:coarse){
@@ -162,7 +165,7 @@ body.mic #subs{bottom:calc(5vh + 4px)}body.mic:has(#mic:not([hidden])) #subs div
 <div id="panel" class="dlg"></div>
 <div id="result" class="dlg"></div>
 </div><div id="ghost" hidden></div><div id="tabLow"><svg viewBox="0 0 24 24"><path d="M12 2.2 20 21l-8-4.4L4 21z"/></svg><b></b><span></span></div><div id="tabGlass"></div></div>
-<div id="turn"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="ph"><rect x="38" y="16" width="44" height="88" rx="8"/><path d="M55 24h10M56 97h8"/></g><path class="ar" d="M98 34a46 46 0 0 1 6 34m0 0-7-7m7 7 8-6"/></svg><b>הופכים את הטלפון לצד</b><span>המשחק רק לרוחב. הוא ממשיך בדיוק מהמקום שבו עצר.</span><button hidden>להפוך את המסך</button><small>המסך לא מסתובב? מבטלים את נעילת הסיבוב בטלפון.</small></div><div id="scope"></div><div id="seek"></div><div id="ride" hidden><b></b><span></span><i></i></div><div id="thumb"></div><div id="subs"><div class="note"></div><div></div><div></div></div>
+<div id="blink"></div><div id="turn"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="ph"><rect x="38" y="16" width="44" height="88" rx="8"/><path d="M55 24h10M56 97h8"/></g><path class="ar" d="M98 34a46 46 0 0 1 6 34m0 0-7-7m7 7 8-6"/></svg><b>הופכים את הטלפון לצד</b><span>המשחק רק לרוחב. הוא ממשיך בדיוק מהמקום שבו עצר.</span><button hidden>להפוך את המסך</button><small>המסך לא מסתובב? מבטלים את נעילת הסיבוב בטלפון.</small></div><div id="scope"></div><div id="seek"></div><div id="ride" hidden><b></b><span></span><i></i></div><div id="thumb"></div><div id="subs"><div class="note"></div><div></div><div></div></div>
 <div id=load><div><b>קפלן</b> &nbsp; / &nbsp; תל אביב<br><br>טוען את קפלן, בגין ואיילון…</div></div>
 <script>
 // pages on the tablet answer to the same calls a dialog does
@@ -715,7 +718,7 @@ gl.generateMipmap(tt);gl.texParameteri(tt,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP
 // How often a picture is drawn and how fine it is. Pictures come at an even rhythm: 60 a second when the phone can, 40 on a fast screen, else a steady 30.
 // Steps from the best to the lightest: [milliseconds between pictures, share of the full resolution, tier]
 const RUNGS=[[16.7,1.4,0],[16.7,1.2,0],[16.7,1,0],[16.7,.86,0],[16.7,.76,0],[25,1,0],[25,.86,0],[33.3,1,0],[33.3,.86,0],[33.3,.8,1],[33.3,.76,2],[33.3,.66,2]],SHARP=0,FULL=2,CALM=7;
-let resScale=1,tier=0;   // tier: 0 full, 1 no multisampling, 2 lighter people and reflections
+let pageScale=0,pageShape='',picW=0,picH=0,resScale=1,tier=0;   // tier: 0 full, 1 no multisampling, 2 lighter people and reflections
 function makePace(set,store={}){
  let rung=FULL,last=-1e9,seen=0,late=0,since=0,quiet=0,hush=0,beat=0,trial=false;const wait=RUNGS.map(()=>9000),next=RUNGS.map(()=>0),beats=[];
  // the neighbour of a step; forty a second only fits screens that beat faster than sixty
@@ -731,7 +734,7 @@ function makePace(set,store={}){
   due(now,rest){const g=rest?33.3:P.gap;return now-last>=g-3.5},
   // a picture was drawn; late ones are counted, and the step changes when they are many, or when there were none for long
   drew(now,rest){
-   const d=now-last;last=now;if(rest){quiet=now+500;seen=late=0;since=now;return d}
+   const d=now-last;last=now;if(rest){quiet=now+500;seen=late=0;if(P.ready!==undefined){const r=P.ready;P.ready=undefined;if(r<rung)P.go(r,now)}since=now;return d}
    if(now<quiet||now<hush||d>300){since=now;return d}
    seen++;if(d>P.gap*1.45)late++;
    // a step up that does not hold is taken back at once
@@ -740,7 +743,7 @@ function makePace(set,store={}){
     else{if(late>seen*.05)since=now;if(seen>=80)trial=false}
     seen=late=0}
    // up again: after a calm stretch, one step at a time, and later each time that it failed
-   if(rung>P.top()&&now-since>6000){const up=by(rung,-1),px=RUNGS[up][1]**2/RUNGS[rung][1]**2,room=!P.gpu||P.gpu*px<RUNGS[up][0]*.78;if(now>next[up]&&room){P.go(up,now)}else since=now-3000}
+   if(rung>P.top()&&now-since>6000){const up=by(rung,-1),px=RUNGS[up][1]**2/RUNGS[rung][1]**2,room=!P.gpu||P.gpu*px<RUNGS[up][0]*.78;if(now>next[up]&&room){if(P.shy&&(rung<=FULL||now-since<25000))P.ready=up;else P.go(up,now)}else since=now-3000}
    if(rung<P.top())P.go(P.top(),now);
    return d},
   // the phone tells how warm it is: 0 to 1, where 1 is the point at which it slows itself down
@@ -750,7 +753,7 @@ function makePace(set,store={}){
   start(r){rung=-1;P.path.length=0;P.go(clamp(r??FULL,0,RUNGS.length-1),0);hush=0;trial=false}};
  return P
 }
-const pace60=makePace((gap,scale,t,r)=>{resScale=scale;tier=t;size();try{localStorage.setItem('kaplanStep',r)}catch{}});
+const pace60=makePace((gap,scale,t,r)=>{resScale=scale;tier=t;size();try{localStorage.setItem('kaplanStep',r)}catch{}});pace60.shy=true;      // a sharper picture waits for a moment when nobody looks at the street
 // time on the graphics card, one picture in thirty, where the browser tells it
 const card=(()=>{const e=gl.getExtension('EXT_disjoint_timer_query_webgl2');let q=null,open=false,n=0;return {
  begin(){if(!e||q||open||++n%30)return;q=gl.createQuery();gl.beginQuery(e.TIME_ELAPSED_EXT,q);open=true},
@@ -777,7 +780,10 @@ let x,y,z,yaw,pitch,idx=0,night=0,look=null,stick=null,mx=0,my=0,k={},dirty=true
   idx=i;[x,y,z,yaw,pitch]=views[i];z=eyeLevel(x,y);$('menu').close();dirty=true;reset()}
  names.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.hidden=i===4;b.onclick=()=>{choose(i);tablet.lower()};$('opts').appendChild(b)});
  async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}}catch{}}
- function size(){let dpi=Math.min(3,devicePixelRatio,Math.sqrt((opt.quality?1370000*resScale*resScale:570000)/(innerWidth*innerHeight)));cv.width=Math.round(innerWidth*dpi);cv.height=Math.round(innerHeight*dpi);gl.viewport(0,0,cv.width,cv.height);dirty=true}
+ // the page keeps its size while you look at the street; the picture inside it may get lighter without a flicker, and the page follows when nobody looks
+ function size(){
+  const far=!!night11&&night>.3&&opt.quality,shape=innerWidth+'x'+innerHeight+far+opt.quality,looks=mode!=='home'&&mode!=='result'&&!tablet?.up&&!paused();if(!pageScale||shape!==pageShape||!looks||!far)pageScale=resScale;pageShape=shape;
+  const fit=k=>Math.min(3,devicePixelRatio,Math.sqrt((opt.quality?1370000*k*k:570000)/(innerWidth*innerHeight))),dpi=fit(pageScale),d=fit(resScale),W=Math.round(innerWidth*dpi),H=Math.round(innerHeight*dpi);picW=Math.round(innerWidth*d);picH=Math.round(innerHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,cv.width,cv.height);dirty=true}
  const [mot,...routes]=[[[60, 0, 233.22631578947366, -137.0, -10.81, -1.6233793884058256, -13.7, -6.3], [61, 1, 297.9656934306569, -88.0, -10.81, 1.505197154963871, 14.649999999999999, -2.1], [62, 0, 246.43333333333334, -39.0, -10.81, -1.5964317353165705, -15.6, 2.1], [63, 1, 312.8036496350365, 10.0, -10.81, 1.505197154963871, 16.549999999999997, 6.3], [64, 0, 252.32222222222222, 59.0, -10.81, -1.6631256615264982, -17.5, 2.1], [65, 1, 312.0548387096774, 108.0, -10.81, 1.3487144248894225, 18.45, -6.3], [66, 2, 259.47638554216866, -112.0, 0, 1.5188431202339827, 13.0, -2.62]], [[-430, 211], [-389, 220], [-336, 226], [-290, 230], [-229, 235], [-147, 239], [-52, 244], [-13, 245], [35, 248], [89, 253], [129, 260], [170, 270], [194, 278], [228, 289], [262, 301], [297, 314], [335, 333], [402, 375], [480, 426]], [[-430, 272], [-376, 280], [-313, 286], [-250, 290], [-196, 293], [-150, 296], [-89, 300], [48, 309], [78, 313], [102, 317], [133, 324], [165, 336], [214, 352], [251, 367], [273, 377], [305, 393], [356, 421], [410, 457], [485, 520]], [[-407.0, 227.6081081081081], [-398.0, 229.67567567567568], [-389.0, 231.74324324324326], [-380.0, 233.8108108108108], [-371.0, 235.8783783783784], [-362.0, 237.94594594594594], [-353.0, 240.01351351351352], [-344.0, 242.0810810810811], [-335.0, 243.79545454545453], [-326.0, 245.22727272727272], [-317.0, 246.6590909090909], [-308.0, 248.0909090909091], [-299.0, 249.52272727272728], [-290.0, 250.46666666666667], [-281.0, 251.16666666666666], [-272.0, 251.86666666666667], [-263.0, 252.56666666666666], [-254.0, 253.26666666666668], [-245.0, 253.96666666666667], [-236.0, 254.66666666666666], [-227.0, 255.36666666666667], [-218.0, 256.06666666666666], [-209.0, 256.76666666666665], [-200.0, 257.32530120481925], [-191.0, 257.81325301204816], [-182.0, 258.30120481927713], [-173.0, 258.78915662650604], [-164.0, 259.27710843373495], [-155.0, 259.76506024096386], [-146.0, 260.2530120481928], [-137.0, 260.7409638554217], [-128.0, 261.2289156626506], [-119.0, 261.7168674698795], [-110.0, 262.2048192771084], [-101.0, 262.6927710843373], [-92.0, 263.1807228915663], [-83.0, 263.6686746987952], [-74.0, 264.1566265060241], [-65.0, 264.644578313253], [-56.0, 265.13253012048193], [-47.0, 265.62048192771084], [-38.0, 266.1], [-29.0, 266.55], [-20.0, 267.0], [-11.0, 267.45], [-2.0, 267.9], [7.0, 268.35], [16.0, 268.8], [25.0, 269.25], [34.0, 269.7], [43.0, 270.15], [52.0, 270.6], [61.0, 271.1], [70.0, 272.0], [79.0, 272.9], [88.0, 273.8], [97.0, 275.5], [106.0, 277.42857142857144], [115.0, 279.35714285714283], [124.0, 281.2857142857143], [133.0, 283.3030303030303], [142.0, 286.030303030303], [151.0, 288.75757575757575], [160.0, 291.4848484848485], [169.0, 294.5135135135135], [178.0, 297.9189189189189], [187.0, 301.3243243243243], [196.0, 304.72972972972974], [205.0, 308.2631578947368], [214.0, 312.05263157894734], [223.0, 315.8421052631579], [232.0, 319.63157894736844], [241.0, 323.42105263157896], [250.0, 327.2105263157895], [259.0, 331.0], [268.0, 335.10869565217394], [277.0, 339.2173913043478], [286.0, 343.32608695652175], [295.0, 347.4347826086956], [304.0, 351.54347826086956], [313.0, 356.3636363636364], [322.0, 361.27272727272725], [331.0, 366.1818181818182], [340.0, 371.09090909090907], [349.0, 376.0], [358.0, 380.9090909090909], [367.0, 386.88157894736844], [376.0, 393.1578947368421], [385.0, 399.4342105263158], [394.0, 405.7105263157895], [403.0, 411.9868421052632], [412.0, 418.2631578947368], [421.0, 424.5394736842105], [430.0, 430.8157894736842]]];
  let uTf=gl.getUniformLocation(world,'transformXY'),uPivot=gl.getUniformLocation(world,'pivot'),uClock=gl.getUniformLocation(world,'tick');
  // 0: V10 draws people itself, 1: only collect people for the crowd renderer, 2: draw everything except people
@@ -1793,18 +1799,20 @@ void main(){
  // whoever is close enough becomes a whole person; the flags of the rest are real flags
  const win=new Float32Array(15).fill(9),NEVER=1e6,give=new Float32Array(20),aim=new Float32Array(4),site=new Float32Array(20),lane=new Float32Array(15);win[0]=win[1]=0;
  for(let k=1;k<5;k++){const p=points[MASS_AREAS[k].point];site.set([p.u,p.v,Math.sin(p.d),Math.cos(p.d)],k*4);lane.set([LANES[k][0]??99,...fallOf(k)],k*3)}
+ const sight={id:'',k:0,at:0,v:null};
  function cast(){
   if(!shown())return;const t=time(),R=reach(),m=part(),gone_=thinned(),wet_=nowGame()?rainNow():0,fx=Math.sin(yaw),fy=Math.cos(yaw),far=opt.quality&&tier<2?72:46;{const s=shotNow11()?0:zoom11<.62?clamp(R/zoom11,R,42):0;aim.set([fx,fy,Math.cos(Math.atan(.581*zoom11*cv.width/cv.height)+.07),s])}for(let k=1;k<5;k++){const w=mobWindow(k);win[k*3]=w?w[0]:NEVER;win[k*3+1]=w?Math.min(w[1],NEVER):NEVER;win[k*3+2]=MASS_AREAS[k].run?3.6:9;const v=w?.[2];give.set(v?[v.back,v.out,v.run||(v.press||0)*.45,SQUEEZE[k]]:[0,0,0,1],k*4);if(v){v.was=v.seen??v.back;v.seen=v.back}}
   flow?.cast(R*.84,far);
   // nobody stays between the commander and what he came to see: those who wander about leave the middle open
-  let see=null;if(nowGame()&&!ride){let best=15;for(const e of game.open){const p=eventPos(e),d=Math.hypot(p.u-x,p.v-y);if(d<best&&d>2.6&&Math.abs(p.w-z+1.675)<2.5){best=d;see=[(p.u-x)/d,(p.v-y)/d,d]}}}
+  let see=null;if(nowGame()&&!ride){let best=15;for(const e of game.open){const p=eventPos(e),d=Math.hypot(p.u-x,p.v-y);if(d<best&&d>2.6&&Math.abs(p.w-z+1.675)<2.5){best=d;see=[(p.u-x)/d,(p.v-y)/d,d,e.id]}}}
+  {const dt=clamp(clock-sight.at,0,.2);sight.at=clock;if(see&&sight.id!==see[3]&&sight.k<=0)sight.id=see[3];const same=see&&sight.id===see[3];sight.k=clamp(sight.k+(same?dt*.9:-dt*1.3));if(same)sight.v=see;see=sight.k>0?sight.v:null}
   for(let i=0;i<m;i++){
    const p=list[i];if(p.seed===skipSeed||p.seed===blaze.skip)continue;const A3=p.area*3,u=clamp((t-p.from-win[A3])/win[A3+2]),mob_=p.area&&u>=1?game?.mob?.[p.area]?.[2]:null,S=mob_&&(mob_.back>0||mob_.out>.04||mob_.press>.01)?crowdSpot(p,mob_):null,v=S?S[5]:p.area?0:clamp((t-p.to-win[A3+1])/9);if(u<=0||v>=1||p.area&&win[A3]>1e5)continue;const off=S?S[4]:30*(1-u+v),gait=u<1&&win[A3+2]<9||mob_?.run&&v>0?'run':'walk';let a=S?S[0]:p.a+off*Math.cos(p.dir),b=S?S[1]:p.b+off*Math.sin(p.dir);const d=Math.hypot(a-x,b-y);const N=aim[3]>0&&d<aim[3]&&(a-x)*aim[0]+(b-y)*aim[1]>d*aim[2]?aim[3]:R;const shut=wet_>.1&&d>=N&&d<36&&!p.held&&!p.area&&brolly(p.seed|0,wet_);if(d>far||d>=N&&(!(p.held===1||p.held===2||shut)||(a-x)*fx+(b-y)*fy<-2||!p.area&&(p.seed*.4142)%1<gone_))continue;const c=S?S[2]:p.area?p.z:p.z+(p.z1-p.z)*off/30,yaw=S&&S[3]!==null?S[3]:!S&&off>.01?p.dir+(v>0?0:Math.PI):p.yaw+.12*Math.sin(clock*.31+p.seed);
    if(d>=N){crowd.add(p.v,a,b,c,yaw,shut?off?'walkumb':'umb':off?gait:p.clip,off?off:clock+p.seed*1.37,p.seed|0,shut?8:p.held,p.size,null,true);continue}
    if(nowGame()&&carAt(a,b))continue;
    // people step aside for the commander
-   const room_=p.held===1?2.5:1.45;if(d<room_){const k=(room_-d)*.9/Math.max(d,.05);a+=(a-x)*k;b+=(b-y)*k}else if(pushers.length&&d<14)[a,b]=aside(a,b);
-   if(see&&!p.area){const s=(a-x)*see[0]+(b-y)*see[1],q=(b-y)*see[0]-(a-x)*see[1],wide=.80+.07*s+.75*wet_*clamp((5-s)/2);if(s>.2&&s<see[2]+1&&Math.abs(q)<wide+1){const k=clamp(s/.9)*clamp((see[2]+1-s)/1.5)*clamp((15-see[2])/3),side=q<0?-1:1,to=wide+Math.abs(q)*(1/(wide+1)),m=(to-Math.abs(q))*k*side;a-=see[1]*m;b+=see[0]*m}}
+   const room_=ride?.live?.9:p.held===1?2.5:1.45;if(d<room_){const k=(room_-d)*.9/Math.max(d,.05);a+=(a-x)*k;b+=(b-y)*k}else if(pushers.length&&d<14)[a,b]=aside(a,b);
+   if(see&&!p.area){const s=(a-x)*see[0]+(b-y)*see[1],q=(b-y)*see[0]-(a-x)*see[1],wide=.80+.07*s+.75*wet_*clamp((5-s)/2);if(s>.2&&s<see[2]+1&&Math.abs(q)<wide+1){const k=sight.k*sight.k*(3-2*sight.k)*clamp(s/.9)*clamp((see[2]+1-s)/1.5)*clamp((15-see[2])/3),side=q<0?-1:1,to=wide+Math.abs(q)*(1/(wide+1)),m=(to-Math.abs(q))*k*side;a-=see[1]*m;b+=see[0]*m}}
    if(!off&&!torches()){const l=watchMe(a,b,p.seed|0,p.held);if(l){const w=yaw+Math.atan2(Math.sin(l[0]-yaw),Math.cos(l[0]-yaw))*l[1],f=floorAt(a,b,c);crowd.add(p.v,a,b,Number.isFinite(f)?f:c,w,l[1]>.7?'film':p.clip,clock+p.seed*1.37,p.seed|0,l[1]>.7?3:0,p.size);continue}}
    const lamp=p.held===0&&(p.seed*13|0)%10<4&&torches()>.4,f=floorAt(a,b,c),fist=!lamp&&roar>.4&&p.held===0&&(p.seed*7|0)%10<6,push_=!off&&S&&S[6]>.30&&p.held!==1&&p.held!==2?['push','angry','push','push','fist'][p.seed%5|0]:null;crowd.add(p.v,a,b,Number.isFinite(f)?f:c,yaw,off?gait:push_||(lamp?'film':fist?'fist':p.clip),off?off:clock+p.seed*1.37,p.seed|0,push_?0:lamp?3:p.held,p.size)
   }
@@ -2655,7 +2663,7 @@ void main(){
  }
  function drop(o){if(!o)return;for(const f of o.steps||[])gl.deleteFramebuffer(f);for(const t of o.tex||[])gl.deleteTexture(t);for(const r of o.rb||[])gl.deleteRenderbuffer(r);gl.deleteFramebuffer(o.f)}
  function resize(){
-  {const key=tier+(cfg.aa?0:10);if(w===cv.width&&h===cv.height&&key===madeFor)return;w=cv.width;h=cv.height;madeFor=key}drop(msaa);drop(resolved);drop(mirror);chain.forEach(drop);chain=[];msaa=null;
+  {const key=tier+(cfg.aa?0:10);if(w===picW&&h===picH&&key===madeFor)return;w=picW;h=picH;madeFor=key}drop(msaa);drop(resolved);drop(mirror);chain.forEach(drop);chain=[];msaa=null;
   const list=gl.getInternalformatParameter(gl.RENDERBUFFER,HDR,gl.SAMPLES);samples=opt.quality&&cfg.aa&&tier<1&&list&&list.length?Math.min(4,list[0]):0;
   const c=target(unit.hdrMain,w,h,HDR,4),d=target(unit.depth,w,h,gl.DEPTH_COMPONENT24,1,gl.NEAREST);resolved={f:fbo(c,d),tex:[c,d],steps:steps(c,4)};
   if(samples>1){const f=gl.createFramebuffer(),rc=gl.createRenderbuffer(),rd=gl.createRenderbuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);for(const [r,fmt,a] of [[rc,HDR,gl.COLOR_ATTACHMENT0],[rd,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT]]){gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples,fmt,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,r)}msaa={f,rb:[rc,rd]};if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){drop(msaa);msaa=null;samples=0}}
@@ -2933,7 +2941,7 @@ dirty=false}
    murmur=[band(347,3.8,-.3),band(596,4,.25),band(1270,6,.06)];listenX=x;listenY=y
   }
   soundCtx.resume();opt.sound=!opt.sound;
-  master.gain.setTargetAtTime(opt.sound?.67:0,soundCtx.currentTime,.085);options()
+  master.gain.setTargetAtTime(opt.sound?1.05:0,soundCtx.currentTime,.085);options()
  }
  // a step: the heel, then the sole; asphalt is dull, paving is sharper, the highway between its walls answers, grass swallows it
  const grain=(t,k,type,f,q,len,pan,to=master)=>{const c=soundCtx,s=c.createBufferSource(),g=c.createGain(),b=c.createBiquadFilter(),p=c.createStereoPanner();s.buffer=noise;b.type=type;b.frequency.value=f;b.Q.value=q;p.pan.value=pan;s.connect(b).connect(g).connect(p).connect(to);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.start(t,Math.random()*4,len+.03)};
@@ -2957,6 +2965,8 @@ dirty=false}
   hiss.setTargetAtTime(.026+.046*pass+.036*road,t,.12);
   rumble.setTargetAtTime(.17+.21*pass+road*.17,t,.25)
  }
+ // a browser may put the sound to sleep, when the screen turns or a call comes in: the next touch wakes it
+ for(const e of ['pointerup','touchend','keydown'])window.addEventListener(e,()=>{if(opt.sound&&soundCtx&&soundCtx.state!=='running'&&!document.hidden)soundCtx.resume().catch(()=>{})},{capture:true,passive:true});
  document.addEventListener('visibilitychange',()=>{if(soundCtx){if(document.hidden)soundCtx.suspend();else if(opt.sound)soundCtx.resume()}});
 
  // Local campaign state. A report's coordinates are virtual locations within the level.
@@ -3007,6 +3017,8 @@ function launch(resume){
  travel=null;night=game.t<0?.58+.23*clamp(1+game.t/18):.81+.19*clamp(game.t/105);
  if(!opt.sound&&read('audio',true))try{toggleSound()}catch{}
  meetVoices().catch(()=>{});
+ // a browser without a Hebrew voice says so once, so that the silence is not a riddle
+ if(!window.KaplanAudio&&!read('mute11',0))setTimeout(()=>{if(nowGame()&&opt.sound&&read('voice',true)&&!webVoices().length){write('mute11',1);note('בדפדפן הזה אין קול עברי, ולכן הקשר מופיע בכתב בלבד',7000)}},9000);
  initRadio();autoClock=performance.now();follow(0);advance(0);refresh();cache();dirty=true
 }
 function cache(){
@@ -3631,7 +3643,7 @@ function keepWalking(dt){
  if(!travel||!nowGame()){
   if(greeting>0&&atLiaison()&&!look&&!mx&&!my&&Object.values(k).every(v=>!v)){
    greeting-=dt;let angle=Math.atan2(-47.51-x,6.47-y)-yaw;
-   yaw+=Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*4.2);pitch+=(-.087-pitch)*Math.min(1,dt*3.6);dirty=true
+   yaw+=clamp(Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*4.2),-dt*2.2,dt*2.2);pitch+=(-.087-pitch)*Math.min(1,dt*3.6);dirty=true
   }else greeting=0;
   return
  }
@@ -3642,7 +3654,7 @@ function keepWalking(dt){
  const pace=left>20?4.62:2.35;
  const ahead=along(t.path,Math.min(t.total,t.d+2.72));
  let target=Math.atan2(ahead[0]-x,ahead[1]-y),angle=Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw));
- if(!look){yaw+=angle*Math.min(1,dt*5.4);pitch+=(.035-pitch)*Math.min(1,dt*2.9)}
+ if(!look){yaw+=clamp(angle*Math.min(1,dt*5.4),-dt*2.4,dt*2.4);pitch+=(.035-pitch)*Math.min(1,dt*2.9)}
  t.d=Math.min(t.total-standoff,t.d+Math.min(.15,dt)*pace*(look?1:Math.max(.05,Math.cos(angle))));
  const next=along(t.path,t.d);
  x=next[0];y=next[1];z+=(next[2]+1.675-z)*Math.min(1,dt*15);
@@ -3766,7 +3778,12 @@ function glide(key,a,b,h,free=26){
 }
 // people step aside for officers who walk through them, as they do for you
 const pushers=[];
-function aside(a,b){for(const q of pushers){const u=a-q[0],v=b-q[1],d=u*u+v*v,R=q[2]||.68;if(d<R*R){const l=Math.sqrt(d),k=(R-l)/Math.max(l,.06);a+=u*k;b+=v*k}}return [a,b]}
+// beside the way of the motorcycle people step back in time, and return when it has passed
+function clearWay(a,b){
+ const r=ride,S=Math.sin(r.turn??0),C=Math.cos(r.turn??0),f=(a-r.a)*S+(b-r.b)*C;if(f<-6||f>20)return [a,b];const q=along(r.road,clamp(r.s+f,0,r.L)),t=q[3],l=(a-q[0])*Math.sin(t)-(b-q[1])*Math.cos(t)-(r.side||0),R=1.85;if(Math.abs(l)>R*1.7)return [a,b];
+ const k=clamp((20-f)/11)*clamp((f+6)/5),w=k*k*(3-2*k)*(R-Math.abs(l)*.588)*(l<0?-1:1);return [a+Math.sin(t)*w,b-Math.cos(t)*w]
+}
+function aside(a,b){if(ride?.live&&ride.a!==undefined)[a,b]=clearWay(a,b);for(const q of pushers){const u=a-q[0],v=b-q[1],d=u*u+v*v,R=q[2]||.68;if(d<R*R){const l=Math.sqrt(d),k=(R-l)/Math.max(l,.06);a+=u*k;b+=v*k}}return [a,b]}
 // a few of those next to you turn round and film the commander: [towards you, how far they have turned]
 function watchMe(a,b,seed,held){if(horn11.voice>clock&&nowGame()&&hearsMe(a,b,seed))return [Math.atan2(y-b,x-a),.62];if(held||seed%6!==1||!nowGame()||stagedAt||feeding11)return null;const d=Math.hypot(a-x,b-y);return d<5.6?[Math.atan2(y-b,x-a),clamp((5.6-d)/1.5)]:null}
 // the post nearest to where you are: a team that is with you counts for its sector and leaves from there
@@ -4103,9 +4120,9 @@ function castFallen(){
 }
 function giveStep(dt){
  const g=game;if(!g||!dt)return;
- keepOut.length=0;
+ for(const [id,q] of rings){if(!g.open.some(e=>e.id===id)){q.k-=dt*.28;if(q.k<=0)rings.delete(id)}}
  for(const e of g.open){
-  const o=scenes[e.id]?.cordon;if(o){e.ring=steady(e.ring||0,e.crew.some(q=>q.landed)||e.reply===0?1:0,dt*.085);const [a,b]=spotOf(eventPos(e),o[0],o[1]),k=clamp(e.ring*1.7);if(e.ring>.01)keepOut.push([a,b,(o[2]+.75)*k*(2-k)])}
+  const o=scenes[e.id]?.cordon;if(o){e.ring=steady(e.ring||0,e.crew.some(q=>q.landed)||e.reply===0?1:0,dt*.085);const [a,b]=spotOf(eventPos(e),o[0],o[1]);if(e.ring>.01)rings.set(e.id,{a,b,R:o[2]+.75,k:clamp(e.ring*1.7)})}
   if(!cases[e.id].crowd)continue;const v=giveOf(e),here=present(e)[0]>0,m=here?acting(e):0,k=clamp(e.work/e.need),most=GIVE[e.id]||1.4;
   const F=e.fell,wait_=F&&(!F.done||F.halt>g.t);if(F&&!F.done){if(clock<F.at)F.at=clock;if(clock-F.at>17)liftUp(e,1)}else if(!F&&m===2&&v.press>.9&&v.line>.7&&areaOf(e.id)>0&&!cases[e.id].sit&&dist(e)<34)goDown(e,v);
   const go_=!wait_&&(m>=2&&m<5||m===6&&k>.62),to=go_?Math.max(v.line,Math.min(most,Math.floor((most*(.22+k)+.02)/STRIDE)*STRIDE)):v.line,was=v.line;
@@ -4115,6 +4132,7 @@ function giveStep(dt){
   const hot=clamp(((g.mood??.2)-.40)/.28);v.press=steady(v.press||0,here&&v.horse<.05&&v.water<.05?(wait_?.12:m===2?1:m===6?.2:m===5?hot*.5:hot*.85):0,dt*.33);v.shut=steady(v.shut||0,m===2&&!cases[e.id].sit?1:0,dt*.5);
   if(v.walk&&clock-stepSaid>13&&dist(e)<34&&!talking()){stepSaid=clock;const p=eventPos(e);speakUp('קצין הקו',['קו, קדימה. צעד. צעד. עצור.','מתקדמים ביחד. אף אחד לא רץ.','צעד קדימה. מגינים למעלה.'][Math.floor(clock)%3],2600,[p.u+2.7*Math.cos(p.d),p.v-2.7*Math.sin(p.d)])}
  }
+ keepOut.length=0;for(const q of rings.values())keepOut.push([q.a,q.b,q.R*q.k*(2-q.k)]);      // the street closes again slowly
  // a call that is over: whoever is still there goes home, or stays on the road if it was lost
  for(const k of [1,2,3,4]){const m=g.mob?.[k],v=m?.[2];if(!v||m[1]>1e8)continue;v.walk=0;v.press=steady(v.press||0,0,dt*.6);v.shut=steady(v.shut||0,0,dt*.5);v.horse=steady(v.horse,0,dt*.19);v.water=steady(v.water,0,dt*.5);if(!v.stay)v.out=steady(v.out,1,dt*(v.run?.085:.045))}
  for(const l of leaving)if(l.give){l.give.walk=0;if(l.ok)l.give.out=steady(l.give.out,1,dt*.045)}
@@ -4137,7 +4155,7 @@ function crowdSpot(q,v){
  const [a,b]=mobSpot(p,r,f);return [a,b,h,turn===null?null:Math.PI/2-(p.d+turn),go,n,shove]
 }
 // ---- a place that is closed: people are moved back to a circle, and then the tape goes round it, one post after another
-const keepOut=[],moved=(m,px,py,seed,wide=.6)=>{const a=px-m[0],b=py-m[1],r=Math.hypot(a,b);if(r>=m[2]*(1+wide))return null;const t=r>.3?Math.atan2(b,a):seed*2.4,k=m[2]+r*wide/(1+wide);return [m[0]+k*Math.cos(t),m[1]+k*Math.sin(t)]};
+const keepOut=[],rings=new Map,moved=(m,px,py,seed,wide=.6)=>{const a=px-m[0],b=py-m[1],r=Math.hypot(a,b);if(r>=m[2]*(1+wide))return null;const t=r>.3?Math.atan2(b,a):seed*2.4,k=m[2]+r*wide/(1+wide);return [m[0]+k*Math.cos(t),m[1]+k*Math.sin(t)]};
 function tapeOf(e){const o=scenes[e.id]?.cordon;if(!o||!(e.ring>.5))return [];const p=eventPos(e),[a,b]=spotOf(p,o[0],o[1]),n=Math.round(2*Math.PI*o[2]/2.6),l=[];for(let i=0;i<Math.min(n,Math.ceil(n*(e.ring-.5)*2));i++){const t=i*2*Math.PI/n-p.d+.4,r=1.3/Math.sin(Math.PI/n);l.push([a+r*Math.cos(t),b+r*Math.sin(t),p.w,t+Math.PI/2+Math.PI/n])}return l}
 // ---- the smaller crowds: a knot of people at a call, who fall back and go the other way
 const LOTS={stones:110,bridge:110,arrest:111,car_mob:111,counter:110,van_mob:111};
@@ -4208,7 +4226,7 @@ function streetCast(visible,tf,pv,ps,axl){
   gl.uniform2f(pv,cx,cy);gl.uniform2f(axl,Math.cos(a),Math.sin(a));
   gl.uniform4f(ps,move<.05?(id===10?-102:id===1?-107:id===3?-106:-100):phase,h,base,fv+.012);renderBatch(...dyn[Math.hypot(x-px,y-py)<(opt.quality?26:12)?(id>9?190+id:230+id):(id>9?walkers[id-10][0]:100+id)])
  };
- extraStreet(visible,tf,pv,ps,axl,squad);if(proof)return;extraPublic(visible,squad);if(castMode===1){pushers.length=0;if(ride?.live&&ride.a!==undefined)for(const d of [0,3,6,9,12]){const q=along(ride.road,Math.min(ride.L,ride.s+d));pushers.push([q[0],q[1],1.9])}castEscorts();castHunt();castFlare();castSuspects();castTakes();castCarers();castFallen();castHalt();castRails();castCheck();castSitters();castWaiting(visible)}else if(!castMode&&nowGame()&&idx!==4)escorts.forEach((m,i)=>squad(i,m.x,m.y,z-1.675,m.t,m.phase,m.walk));
+ extraStreet(visible,tf,pv,ps,axl,squad);if(proof)return;extraPublic(visible,squad);if(castMode===1){pushers.length=0;if(ride?.live&&ride.a!==undefined)pushers.push([ride.a,ride.b,.9]);castEscorts();castHunt();castFlare();castSuspects();castTakes();castCarers();castFallen();castHalt();castRails();castCheck();castSitters();castWaiting(visible)}else if(!castMode&&nowGame()&&idx!==4)escorts.forEach((m,i)=>squad(i,m.x,m.y,z-1.675,m.t,m.phase,m.walk));
  // A small office staff, two aides, and six pairs of mobile responders
  if(visible(-56,5,3,12)){
   for(let [id,a,b,ang] of [[1,-53.86,5.98,3.3],[0,-59.42,4.11,.5],[3,-57.91,6.03,1.72],[0,-51.3,7.53,-1.25]]){
@@ -4618,12 +4636,12 @@ const SAID=[[/חפ״ק/g,'חַפָּק'],[/יס״מ/g,'יָסָם'],[/מג״ב/g
 const aloud=t=>SAID.reduce((s,[a,b])=>s.replace(a,b),t);
 // the voices of the browser, the most natural first; kept apart as women and men where the name tells
 const NATURAL=/natural|neural|online|premium|enhanced|siri/i,WOMAN=/hila|carmit|female|heb|hec/i,MAN=/avri|asaf|male|hed|hee/i;
-const webVoices=()=>{const l=(window.speechSynthesis?.getVoices?.()||[]).filter(v=>/^(he|iw)(-|$)/i.test(v.lang)&&(v.localService||opt.netVoice!==false));return l.sort((a,b)=>NATURAL.test(b.name)-NATURAL.test(a.name))};
+const webVoices=()=>{const l=(window.speechSynthesis?.getVoices?.()||[]).filter(v=>/^(he|iw)([-_]|$)/i.test(v.lang)&&(v.localService||opt.netVoice!==false));return l.sort((a,b)=>NATURAL.test(b.name)-NATURAL.test(a.name))};
 function webVoice(m){
  try{
   const line=aloud(m.line),she=HER.test(m.who);if(window.KaplanAudio?.ready?.()){window.KaplanAudio.tell(line,she?1.06:.92);return true}
   const engine=window.speechSynthesis,all=webVoices();if(!all.length)return false;const best=NATURAL.test(all[0].name)?all.filter(v=>NATURAL.test(v.name)):all,own=best.filter(v=>(she?WOMAN:MAN).test(v.name)),v=(own.length?own:best)[([...m.who].reduce((n,c)=>n*31+c.charCodeAt(0)|0,7)>>>0)%(own.length||best.length)];
-  const q=new SpeechSynthesisUtterance(line),h=[...m.who].reduce((n,c)=>n*31+c.charCodeAt(0)|0,3)>>>0;q.lang='he-IL';q.voice=v;q.rate=m.street?1.02:1.10+.07*(h%5)/4;q.pitch=(own.length?1:she?1.12:.86)*(.94+.12*((h>>4)%7)/6);engine.speak(q);return true
+  const q=new SpeechSynthesisUtterance(line),h=[...m.who].reduce((n,c)=>n*31+c.charCodeAt(0)|0,3)>>>0;q.lang=v.lang.replace('_','-');q.voice=v;q.rate=m.street?1.02:1.10+.07*(h%5)/4;q.pitch=(own.length?1:she?1.12:.86)*(.94+.12*((h>>4)%7)/6);if(engine.paused)engine.resume();engine.speak(q);return true
  }catch{return false}
 }
 // Recorded voices and the sound of the street. Every line of the game may have a recording (assets/voice); a line without one falls back to the voice of the phone.
@@ -5567,7 +5585,7 @@ function planDone(){
 let turnTo=null;
 function tableStep(dt){
  if(!atTable())return;const g=game,now=performance.now(),far=Math.hypot(x-TABLE[0],y-TABLE[1])>4.4;if(g.after?.end&&now>g.after.end&&!g.after.done){g.after.done=true;return}
- if(turnTo&&now<turnTo.until&&!look&&!caught()){const a=Math.atan2(turnTo.a-x,turnTo.b-y),d=Math.hypot(turnTo.a-x,turnTo.b-y),k=1-Math.exp(-dt*3.6);yaw+=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*k;pitch+=(Math.atan2(-.36,d)-pitch)*k;dirty=true}
+ if(turnTo&&now<turnTo.until&&!look&&!caught()){const a=Math.atan2(turnTo.a-x,turnTo.b-y),d=Math.hypot(turnTo.a-x,turnTo.b-y),k=1-Math.exp(-dt*3.6);yaw+=clamp(Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*k,-dt*2,dt*2);pitch+=(Math.atan2(-.36,d)-pitch)*k;dirty=true}
  if(tablet.up||now<(g.hush||0)||now<(g.after?.wait||0)||fading)return;if(far){if((sayEl.dataset.for||'').startsWith('table')){hideSay();nearEl.classList.remove('on')}return}const q=tableNow(),key=tableKey();if(!q||sayEl.dataset.for===key)return;
  const c=council().find(c=>c[0]===q.who)||council()[0],a=TABLE[0]+c[2],b=TABLE[1]+c[3];turnTo={a,b,until:now+1500};speakUp(q.who,q.line,6e5,[a,b]);const more=sameAgain();
  offer(key,[...q.say.map(s=>s[0]),...(more?['כמו בפעם הקודמת. יוצאים']:[])],tablePick,true)
@@ -5584,7 +5602,7 @@ function castDeputy(){
 // ---- the end of the evening: the street empties, and an hour later you are back at the table
 let fading=false;
 function fadeTo(title,text,then){
- if(fading)return;fading=true;if(ride){ride=null;engine(false);rideEl.classList.remove('live','aside')}reset();stopWalk();hideSay();nearEl.classList.remove('on');tablet.lower();handset.hide();horn11.hide();scope(false);rideName.textContent=title;rideText.textContent=text;rideBar.style.setProperty('--k',1);rideEl.hidden=false;requestAnimationFrame(()=>rideEl.classList.add('on'));
+ if(fading)return;fading=true;if(ride){ride=null;$('blink').classList.remove('on');engine(false);rideEl.classList.remove('live','aside')}reset();stopWalk();hideSay();nearEl.classList.remove('on');tablet.lower();handset.hide();horn11.hide();scope(false);rideName.textContent=title;rideText.textContent=text;rideBar.style.setProperty('--k',1);rideEl.hidden=false;requestAnimationFrame(()=>rideEl.classList.add('on'));
  setTimeout(()=>{then();dirty=true},700);setTimeout(()=>{rideEl.classList.remove('on');fading=false;setTimeout(()=>{if(!fading&&!ride)rideEl.hidden=true},420)},2300)
 }
 function sitAtTable(){x=tableSeat[0];y=tableSeat[1];z=grade(x,y)+1.675;yaw=Math.PI/2;pitch=-.23;escorts=[]}
@@ -5680,10 +5698,10 @@ function rideStep(dt){
  const k=clamp(r.t/.9),p=along(r.road,r.s),h=along(r.road,Math.min(r.L,r.s+4.5)),g=along(r.road,Math.max(0,r.s-3)),to=Math.atan2(h[0]-g[0],h[1]-g[1]);if(r.turn===null)r.turn=yaw;const d=Math.atan2(Math.sin(to-r.turn),Math.cos(to-r.turn))*(1-Math.exp(-dt*(r.t<1.2?5:2.6)));r.turn+=d;yaw+=d;
  r.side=(r.side||0)+(roundOf(r,r.s)-(r.side||0))*(1-Math.exp(-dt*2.1));r.side2=(r.side2||0)+(roundOf(r,Math.min(r.L,r.s+11))-(r.side2||0))*(1-Math.exp(-dt*2.1));{const t=Math.atan2(h[0]-g[0],h[1]-g[1]);p[0]+=Math.cos(t)*r.side;p[1]-=Math.sin(t)*r.side}r.a=p[0];r.b=p[1];r.h=p[2];if(r.t<.9){x=r.from[0]+(p[0]-r.from[0])*k*k*(3-2*k);y=r.from[1]+(p[1]-r.from[1])*k*k*(3-2*k)}else{x=p[0];y=p[1]}{const s=.44*clamp((r.t-.3)/.9);x+=Math.cos(r.turn)*s;y-=Math.sin(r.turn)*s}z=p[2]+1.80+.012*Math.sin(clock*31)*clamp(r.v/9);dirty=true;rideEl.classList.toggle('aside',!sayEl.hidden);
  rideText.textContent=Math.max(0,Math.round(left))+' מ׳ · לדלג';rideBar.style.setProperty('--k',clamp(r.s/r.L));engineTone(r.v);
- if(left<=.25||r.v<.45&&r.t>3&&left<2.5)endRide()
+ if(r.out!==undefined||left<=.25||r.v<.45&&r.t>3&&left<2.5){if(r.out===undefined){r.out=0;$('blink').classList.add('on')}r.out+=dt;if(r.out>=.22)endRide()}
 }
 function endRide(){
- const r=ride,[a,b,h]=r.off||getOff(r.p);ride=null;rideEl.classList.remove('on');engine(false);setTimeout(()=>{if(!ride)rideEl.hidden=true},380);if(!nowGame())return;x=a;y=b;z=h+1.675;yaw=r.p.d;pitch=-.03;escorts=[];game.exited=true;dirty=true;
+ const r=ride,[a,b,h]=r.off||getOff(r.p);ride=null;$('blink').classList.remove('on');rideEl.classList.remove('on');engine(false);setTimeout(()=>{if(!ride)rideEl.hidden=true},380);if(!nowGame())return;x=a;y=b;z=h+1.675;yaw=r.p.d;pitch=-.03;escorts=[];game.exited=true;dirty=true;
  note('הגעת · '+r.p.name);cache();refresh();if(r.id&&game.open.some(e=>e.id===r.id&&!e.talked))toSite(r.id)
 }
 // the two motorcycles of the ride, for the pass that draws vehicles, and those who sit on them
@@ -5820,7 +5838,7 @@ const meter11={
  sum(list=this.now){const a=[...list].sort((p,q)=>q-p),m=a.reduce((p,q)=>p+q,0)/Math.max(1,a.length),w=a.slice(0,Math.max(1,Math.ceil(a.length*.02)));if(!a.length)return {fps:'-',low:'-'};return {fps:Math.round(1000/Math.max(1,m)),low:Math.round(1000/Math.max(1,w.reduce((p,q)=>p+q,0)/w.length))}},
  line(){
   const of=Object.entries(this.bins).filter(([,b])=>b.n>30).map(([k,b])=>{const s=this.sum(b.t),a=v=>(v/b.n).toFixed(1);return `${k} ${s.fps}/${s.low} (${Math.round(b.n)}f, work ${a(b.work)}ms${b.gpu?`, card ${a(b.gpu)}ms`:''}, bodies ${Math.round(b.drawn/b.n)}, ${Math.round(b.tris/b.n/1000)}k tris)`}),t=this.trend.filter(q=>q&&q[1]>60).map(q=>Math.round(1000*q[1]/q[0])),s=this.sum();
-  return `Kaplan 11.20 | ${of.join(' | ')||'no street time yet'} | tablet ${s.fps}/${s.low} | minutes ${t.join(' ')||'-'} | ${cv.width}x${cv.height} of ${Math.round(innerWidth*devicePixelRatio)}x${Math.round(innerHeight*devicePixelRatio)} | late ${Object.entries(this.late).map(q=>q.join(' ')).join(' ')||'none'} | steps ${pace60.path.join('>')}${pace60.hot?' hot':''} heat ${this.heat||'-'} beat ${pace60.hz||'-'} msaa ${night11?.samples??'-'} ${opt.quality?'high':'light'} ${opt.smooth?'60':'30'} | first ${bench11.card?bench11.card.map(v=>v.toFixed(1)).join(' '):'-'} | ${bench11.told||'no test'} | ${this.gpu()} | ${(navigator.userAgent.match(/\(([^)]*)\)/)||[])[1]||''} ${(navigator.userAgent.match(/Chrome\/\d+/)||[])[0]||''}`.slice(0,1500)}
+  return `Kaplan 11.21 | ${of.join(' | ')||'no street time yet'} | tablet ${s.fps}/${s.low} | minutes ${t.join(' ')||'-'} | ${picW}x${picH} in ${cv.width}x${cv.height} of ${Math.round(innerWidth*devicePixelRatio)}x${Math.round(innerHeight*devicePixelRatio)} | late ${Object.entries(this.late).map(q=>q.join(' ')).join(' ')||'none'} | steps ${pace60.path.join('>')}${pace60.hot?' hot':''} heat ${this.heat||'-'} beat ${pace60.hz||'-'} msaa ${night11?.samples??'-'} ${opt.quality?'high':'light'} ${opt.smooth?'60':'30'} | first ${bench11.card?bench11.card.map(v=>v.toFixed(1)).join(' '):'-'} | ${bench11.told||'no test'} | ${this.gpu()} | ${(navigator.userAgent.match(/\(([^)]*)\)/)||[])[1]||''} ${(navigator.userAgent.match(/Chrome\/\d+/)||[])[0]||''}`.slice(0,1500)}
 };
 try{new PerformanceObserver(l=>{for(const e of l.getEntries())meter11.busy+=e.duration}).observe({entryTypes:['longtask']})}catch{}
 // How long the card needs for one picture. No browser on a phone tells it, so the same picture is drawn a few times in a row and then waited for.
