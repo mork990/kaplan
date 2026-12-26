@@ -9,7 +9,7 @@ src/index.html is the page. Three tokens pull the rest in:
   @@b64:path@@   a binary asset, base64 encoded
   @@webps:path@@ a JSON list of path00.webp, path01.webp ... in base64
 """
-import argparse, base64, gzip, hashlib, json, re, shutil, struct, zipfile
+import time, argparse, base64, gzip, hashlib, json, re, shutil, struct, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -70,12 +70,12 @@ def site():
         "<script>if('serviceWorker'in navigator&&location.protocol!=='file:'){const s=navigator.serviceWorker;"
         # whoever has a copy asks which version is out, and before a shift starts takes the new one at once. The browser's own check can come a minute late
         "if(s.controller)fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{const n=(/kaplan-[\\w.-]+/.exec(t)||[])[0],l=await caches.keys(),h=document.getElementById('hud');"
-        "if(!n||l.includes(n)||h&&!h.hidden||sessionStorage.getItem('fresh')===n)return;sessionStorage.setItem('fresh',n);for(const k of l)if(k.startsWith('kaplan-'))await caches.delete(k);await(await s.getRegistration())?.unregister();location.reload()}).catch(()=>{});"
+        "const age=q=>+(/-(\\d{8,})-/.exec(q||'')||[])[1]||0;if(!n||l.includes(n)||l.some(q=>q.startsWith('kaplan-')&&age(q)>age(n))||h&&!h.hidden||sessionStorage.getItem('fresh')===n)return;sessionStorage.setItem('fresh',n);for(const k of l)if(k.startsWith('kaplan-'))await caches.delete(k);await(await s.getRegistration())?.unregister();location.reload()}).catch(()=>{});"
         "addEventListener('load',()=>s.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}</script>")
     (out / 'index.html').write_text(page.replace('</title>', '</title>' + head, 1), 'utf8')
     (out / 'manifest.webmanifest').write_text(json.dumps(dict(name='לילה בקפלן', short_name='קפלן', description='סימולציה של פיקוד על הפגנת לילה בצומת קפלן. תרחיש בדיוני.', lang='he', dir='rtl', id='kaplan', start_url='./', scope='./', display='fullscreen', display_override=['fullscreen', 'standalone'], orientation='landscape',
         background_color='#05070a', theme_color='#05070a', icons=[dict(src=f'icon-{n}.png', sizes=f'{n}x{n}', type='image/png', purpose=p) for n in (192, 512) for p in ('any', 'maskable')]), ensure_ascii=False, indent=1), 'utf8')
-    names = sorted(str(f.relative_to(out)) for f in out.rglob('*') if f.is_file()); stamp = VERSION + '-' + hashlib.sha256(b''.join((out / n).read_bytes() for n in names)).hexdigest()[:10]
+    names = sorted(str(f.relative_to(out)) for f in out.rglob('*') if f.is_file()); stamp = f'{VERSION}-{int(time.time()) // 60}-' + hashlib.sha256(b''.join((out / n).read_bytes() for n in names)).hexdigest()[:10]
     (out / 'sw.js').write_text((extra / 'sw.js').read_text('utf8').replace('@@stamp@@', stamp).replace('@@files@@', json.dumps(['./'] + [n for n in names if n != 'index.html'])), 'utf8'); shutil.copy(extra / 'README.txt', out / 'README.txt')
     z = ROOT / 'dist/Kaplan-site.zip'; z.unlink(missing_ok=True)
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as a:

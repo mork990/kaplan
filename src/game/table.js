@@ -64,7 +64,7 @@ function planDone(){
 let turnTo=null;
 function tableStep(dt){
  if(!atTable())return;const g=game,now=performance.now(),far=Math.hypot(x-TABLE[0],y-TABLE[1])>4.4;if(g.after?.end&&now>g.after.end&&!g.after.done){g.after.done=true;return}
- if(turnTo&&now<turnTo.until&&!look&&!caught()){const a=Math.atan2(turnTo.a-x,turnTo.b-y),d=Math.hypot(turnTo.a-x,turnTo.b-y),k=1-Math.exp(-dt*3.6);yaw+=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*k;pitch+=(Math.atan2(-.36,d)-pitch)*k;dirty=true}
+ if(turnTo&&now<turnTo.until&&!look&&!caught()){const a=Math.atan2(turnTo.a-x,turnTo.b-y),d=Math.hypot(turnTo.a-x,turnTo.b-y),k=1-Math.exp(-dt*3.6);yaw+=clamp(Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*k,-dt*2,dt*2);pitch+=(Math.atan2(-.36,d)-pitch)*k;dirty=true}
  if(tablet.up||now<(g.hush||0)||now<(g.after?.wait||0)||fading)return;if(far){if((sayEl.dataset.for||'').startsWith('table')){hideSay();nearEl.classList.remove('on')}return}const q=tableNow(),key=tableKey();if(!q||sayEl.dataset.for===key)return;
  const c=council().find(c=>c[0]===q.who)||council()[0],a=TABLE[0]+c[2],b=TABLE[1]+c[3];turnTo={a,b,until:now+1500};speakUp(q.who,q.line,6e5,[a,b]);const more=sameAgain();
  offer(key,[...q.say.map(s=>s[0]),...(more?['כמו בפעם הקודמת. יוצאים']:[])],tablePick,true)
@@ -81,7 +81,7 @@ function castDeputy(){
 // ---- the end of the evening: the street empties, and an hour later you are back at the table
 let fading=false;
 function fadeTo(title,text,then){
- if(fading)return;fading=true;if(ride){ride=null;engine(false);rideEl.classList.remove('live','aside')}reset();stopWalk();hideSay();nearEl.classList.remove('on');tablet.lower();handset.hide();horn11.hide();scope(false);rideName.textContent=title;rideText.textContent=text;rideBar.style.setProperty('--k',1);rideEl.hidden=false;requestAnimationFrame(()=>rideEl.classList.add('on'));
+ if(fading)return;fading=true;if(ride){ride=null;$('blink').classList.remove('on');engine(false);rideEl.classList.remove('live','aside')}reset();stopWalk();hideSay();nearEl.classList.remove('on');tablet.lower();handset.hide();horn11.hide();scope(false);rideName.textContent=title;rideText.textContent=text;rideBar.style.setProperty('--k',1);rideEl.hidden=false;requestAnimationFrame(()=>rideEl.classList.add('on'));
  setTimeout(()=>{then();dirty=true},700);setTimeout(()=>{rideEl.classList.remove('on');fading=false;setTimeout(()=>{if(!fading&&!ride)rideEl.hidden=true},420)},2300)
 }
 function sitAtTable(){x=tableSeat[0];y=tableSeat[1];z=grade(x,y)+1.675;yaw=Math.PI/2;pitch=-.23;escorts=[]}

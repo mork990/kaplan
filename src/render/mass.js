@@ -57,18 +57,20 @@ function createMass(people,shared){
  // whoever is close enough becomes a whole person; the flags of the rest are real flags
  const win=new Float32Array(15).fill(9),NEVER=1e6,give=new Float32Array(20),aim=new Float32Array(4),site=new Float32Array(20),lane=new Float32Array(15);win[0]=win[1]=0;
  for(let k=1;k<5;k++){const p=points[MASS_AREAS[k].point];site.set([p.u,p.v,Math.sin(p.d),Math.cos(p.d)],k*4);lane.set([LANES[k][0]??99,...fallOf(k)],k*3)}
+ const sight={id:'',k:0,at:0,v:null};
  function cast(){
   if(!shown())return;const t=time(),R=reach(),m=part(),gone_=thinned(),wet_=nowGame()?rainNow():0,fx=Math.sin(yaw),fy=Math.cos(yaw),far=opt.quality&&tier<2?72:46;{const s=shotNow11()?0:zoom11<.62?clamp(R/zoom11,R,42):0;aim.set([fx,fy,Math.cos(Math.atan(.581*zoom11*cv.width/cv.height)+.07),s])}for(let k=1;k<5;k++){const w=mobWindow(k);win[k*3]=w?w[0]:NEVER;win[k*3+1]=w?Math.min(w[1],NEVER):NEVER;win[k*3+2]=MASS_AREAS[k].run?3.6:9;const v=w?.[2];give.set(v?[v.back,v.out,v.run||(v.press||0)*.45,SQUEEZE[k]]:[0,0,0,1],k*4);if(v){v.was=v.seen??v.back;v.seen=v.back}}
   flow?.cast(R*.84,far);
   // nobody stays between the commander and what he came to see: those who wander about leave the middle open
-  let see=null;if(nowGame()&&!ride){let best=15;for(const e of game.open){const p=eventPos(e),d=Math.hypot(p.u-x,p.v-y);if(d<best&&d>2.6&&Math.abs(p.w-z+1.675)<2.5){best=d;see=[(p.u-x)/d,(p.v-y)/d,d]}}}
+  let see=null;if(nowGame()&&!ride){let best=15;for(const e of game.open){const p=eventPos(e),d=Math.hypot(p.u-x,p.v-y);if(d<best&&d>2.6&&Math.abs(p.w-z+1.675)<2.5){best=d;see=[(p.u-x)/d,(p.v-y)/d,d,e.id]}}}
+  {const dt=clamp(clock-sight.at,0,.2);sight.at=clock;if(see&&sight.id!==see[3]&&sight.k<=0)sight.id=see[3];const same=see&&sight.id===see[3];sight.k=clamp(sight.k+(same?dt*.9:-dt*1.3));if(same)sight.v=see;see=sight.k>0?sight.v:null}
   for(let i=0;i<m;i++){
    const p=list[i];if(p.seed===skipSeed||p.seed===blaze.skip)continue;const A3=p.area*3,u=clamp((t-p.from-win[A3])/win[A3+2]),mob_=p.area&&u>=1?game?.mob?.[p.area]?.[2]:null,S=mob_&&(mob_.back>0||mob_.out>.04||mob_.press>.01)?crowdSpot(p,mob_):null,v=S?S[5]:p.area?0:clamp((t-p.to-win[A3+1])/9);if(u<=0||v>=1||p.area&&win[A3]>1e5)continue;const off=S?S[4]:30*(1-u+v),gait=u<1&&win[A3+2]<9||mob_?.run&&v>0?'run':'walk';let a=S?S[0]:p.a+off*Math.cos(p.dir),b=S?S[1]:p.b+off*Math.sin(p.dir);const d=Math.hypot(a-x,b-y);const N=aim[3]>0&&d<aim[3]&&(a-x)*aim[0]+(b-y)*aim[1]>d*aim[2]?aim[3]:R;const shut=wet_>.1&&d>=N&&d<36&&!p.held&&!p.area&&brolly(p.seed|0,wet_);if(d>far||d>=N&&(!(p.held===1||p.held===2||shut)||(a-x)*fx+(b-y)*fy<-2||!p.area&&(p.seed*.4142)%1<gone_))continue;const c=S?S[2]:p.area?p.z:p.z+(p.z1-p.z)*off/30,yaw=S&&S[3]!==null?S[3]:!S&&off>.01?p.dir+(v>0?0:Math.PI):p.yaw+.12*Math.sin(clock*.31+p.seed);
    if(d>=N){crowd.add(p.v,a,b,c,yaw,shut?off?'walkumb':'umb':off?gait:p.clip,off?off:clock+p.seed*1.37,p.seed|0,shut?8:p.held,p.size,null,true);continue}
    if(nowGame()&&carAt(a,b))continue;
    // people step aside for the commander
-   const room_=p.held===1?2.5:1.45;if(d<room_){const k=(room_-d)*.9/Math.max(d,.05);a+=(a-x)*k;b+=(b-y)*k}else if(pushers.length&&d<14)[a,b]=aside(a,b);
-   if(see&&!p.area){const s=(a-x)*see[0]+(b-y)*see[1],q=(b-y)*see[0]-(a-x)*see[1],wide=.80+.07*s+.75*wet_*clamp((5-s)/2);if(s>.2&&s<see[2]+1&&Math.abs(q)<wide+1){const k=clamp(s/.9)*clamp((see[2]+1-s)/1.5)*clamp((15-see[2])/3),side=q<0?-1:1,to=wide+Math.abs(q)*(1/(wide+1)),m=(to-Math.abs(q))*k*side;a-=see[1]*m;b+=see[0]*m}}
+   const room_=ride?.live?.9:p.held===1?2.5:1.45;if(d<room_){const k=(room_-d)*.9/Math.max(d,.05);a+=(a-x)*k;b+=(b-y)*k}else if(pushers.length&&d<14)[a,b]=aside(a,b);
+   if(see&&!p.area){const s=(a-x)*see[0]+(b-y)*see[1],q=(b-y)*see[0]-(a-x)*see[1],wide=.80+.07*s+.75*wet_*clamp((5-s)/2);if(s>.2&&s<see[2]+1&&Math.abs(q)<wide+1){const k=sight.k*sight.k*(3-2*sight.k)*clamp(s/.9)*clamp((see[2]+1-s)/1.5)*clamp((15-see[2])/3),side=q<0?-1:1,to=wide+Math.abs(q)*(1/(wide+1)),m=(to-Math.abs(q))*k*side;a-=see[1]*m;b+=see[0]*m}}
    if(!off&&!torches()){const l=watchMe(a,b,p.seed|0,p.held);if(l){const w=yaw+Math.atan2(Math.sin(l[0]-yaw),Math.cos(l[0]-yaw))*l[1],f=floorAt(a,b,c);crowd.add(p.v,a,b,Number.isFinite(f)?f:c,w,l[1]>.7?'film':p.clip,clock+p.seed*1.37,p.seed|0,l[1]>.7?3:0,p.size);continue}}
    const lamp=p.held===0&&(p.seed*13|0)%10<4&&torches()>.4,f=floorAt(a,b,c),fist=!lamp&&roar>.4&&p.held===0&&(p.seed*7|0)%10<6,push_=!off&&S&&S[6]>.30&&p.held!==1&&p.held!==2?['push','angry','push','push','fist'][p.seed%5|0]:null;crowd.add(p.v,a,b,Number.isFinite(f)?f:c,yaw,off?gait:push_||(lamp?'film':fist?'fist':p.clip),off?off:clock+p.seed*1.37,p.seed|0,push_?0:lamp?3:p.held,p.size)
   }

@@ -24,7 +24,12 @@ function glide(key,a,b,h,free=26){
 }
 // people step aside for officers who walk through them, as they do for you
 const pushers=[];
-function aside(a,b){for(const q of pushers){const u=a-q[0],v=b-q[1],d=u*u+v*v,R=q[2]||.68;if(d<R*R){const l=Math.sqrt(d),k=(R-l)/Math.max(l,.06);a+=u*k;b+=v*k}}return [a,b]}
+// beside the way of the motorcycle people step back in time, and return when it has passed
+function clearWay(a,b){
+ const r=ride,S=Math.sin(r.turn??0),C=Math.cos(r.turn??0),f=(a-r.a)*S+(b-r.b)*C;if(f<-6||f>20)return [a,b];const q=along(r.road,clamp(r.s+f,0,r.L)),t=q[3],l=(a-q[0])*Math.sin(t)-(b-q[1])*Math.cos(t)-(r.side||0),R=1.85;if(Math.abs(l)>R*1.7)return [a,b];
+ const k=clamp((20-f)/11)*clamp((f+6)/5),w=k*k*(3-2*k)*(R-Math.abs(l)*.588)*(l<0?-1:1);return [a+Math.sin(t)*w,b-Math.cos(t)*w]
+}
+function aside(a,b){if(ride?.live&&ride.a!==undefined)[a,b]=clearWay(a,b);for(const q of pushers){const u=a-q[0],v=b-q[1],d=u*u+v*v,R=q[2]||.68;if(d<R*R){const l=Math.sqrt(d),k=(R-l)/Math.max(l,.06);a+=u*k;b+=v*k}}return [a,b]}
 // a few of those next to you turn round and film the commander: [towards you, how far they have turned]
 function watchMe(a,b,seed,held){if(horn11.voice>clock&&nowGame()&&hearsMe(a,b,seed))return [Math.atan2(y-b,x-a),.62];if(held||seed%6!==1||!nowGame()||stagedAt||feeding11)return null;const d=Math.hypot(a-x,b-y);return d<5.6?[Math.atan2(y-b,x-a),clamp((5.6-d)/1.5)]:null}
 // the post nearest to where you are: a team that is with you counts for its sector and leaves from there

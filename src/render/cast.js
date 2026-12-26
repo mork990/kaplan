@@ -26,7 +26,7 @@ function streetCast(visible,tf,pv,ps,axl){
   gl.uniform2f(pv,cx,cy);gl.uniform2f(axl,Math.cos(a),Math.sin(a));
   gl.uniform4f(ps,move<.05?(id===10?-102:id===1?-107:id===3?-106:-100):phase,h,base,fv+.012);renderBatch(...dyn[Math.hypot(x-px,y-py)<(opt.quality?26:12)?(id>9?190+id:230+id):(id>9?walkers[id-10][0]:100+id)])
  };
- extraStreet(visible,tf,pv,ps,axl,squad);if(proof)return;extraPublic(visible,squad);if(castMode===1){pushers.length=0;if(ride?.live&&ride.a!==undefined)for(const d of [0,3,6,9,12]){const q=along(ride.road,Math.min(ride.L,ride.s+d));pushers.push([q[0],q[1],1.9])}castEscorts();castHunt();castFlare();castSuspects();castTakes();castCarers();castFallen();castHalt();castRails();castCheck();castSitters();castWaiting(visible)}else if(!castMode&&nowGame()&&idx!==4)escorts.forEach((m,i)=>squad(i,m.x,m.y,z-1.675,m.t,m.phase,m.walk));
+ extraStreet(visible,tf,pv,ps,axl,squad);if(proof)return;extraPublic(visible,squad);if(castMode===1){pushers.length=0;if(ride?.live&&ride.a!==undefined)pushers.push([ride.a,ride.b,.9]);castEscorts();castHunt();castFlare();castSuspects();castTakes();castCarers();castFallen();castHalt();castRails();castCheck();castSitters();castWaiting(visible)}else if(!castMode&&nowGame()&&idx!==4)escorts.forEach((m,i)=>squad(i,m.x,m.y,z-1.675,m.t,m.phase,m.walk));
  // A small office staff, two aides, and six pairs of mobile responders
  if(visible(-56,5,3,12)){
   for(let [id,a,b,ang] of [[1,-53.86,5.98,3.3],[0,-59.42,4.11,.5],[3,-57.91,6.03,1.72],[0,-51.3,7.53,-1.25]]){

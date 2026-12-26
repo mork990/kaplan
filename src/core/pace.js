@@ -1,7 +1,7 @@
 // How often a picture is drawn and how fine it is. Pictures come at an even rhythm: 60 a second when the phone can, 40 on a fast screen, else a steady 30.
 // Steps from the best to the lightest: [milliseconds between pictures, share of the full resolution, tier]
 const RUNGS=[[16.7,1.4,0],[16.7,1.2,0],[16.7,1,0],[16.7,.86,0],[16.7,.76,0],[25,1,0],[25,.86,0],[33.3,1,0],[33.3,.86,0],[33.3,.8,1],[33.3,.76,2],[33.3,.66,2]],SHARP=0,FULL=2,CALM=7;
-let resScale=1,tier=0;   // tier: 0 full, 1 no multisampling, 2 lighter people and reflections
+let pageScale=0,pageShape='',picW=0,picH=0,resScale=1,tier=0;   // tier: 0 full, 1 no multisampling, 2 lighter people and reflections
 function makePace(set,store={}){
  let rung=FULL,last=-1e9,seen=0,late=0,since=0,quiet=0,hush=0,beat=0,trial=false;const wait=RUNGS.map(()=>9000),next=RUNGS.map(()=>0),beats=[];
  // the neighbour of a step; forty a second only fits screens that beat faster than sixty
@@ -17,7 +17,7 @@ function makePace(set,store={}){
   due(now,rest){const g=rest?33.3:P.gap;return now-last>=g-3.5},
   // a picture was drawn; late ones are counted, and the step changes when they are many, or when there were none for long
   drew(now,rest){
-   const d=now-last;last=now;if(rest){quiet=now+500;seen=late=0;since=now;return d}
+   const d=now-last;last=now;if(rest){quiet=now+500;seen=late=0;if(P.ready!==undefined){const r=P.ready;P.ready=undefined;if(r<rung)P.go(r,now)}since=now;return d}
    if(now<quiet||now<hush||d>300){since=now;return d}
    seen++;if(d>P.gap*1.45)late++;
    // a step up that does not hold is taken back at once
@@ -26,7 +26,7 @@ function makePace(set,store={}){
     else{if(late>seen*.05)since=now;if(seen>=80)trial=false}
     seen=late=0}
    // up again: after a calm stretch, one step at a time, and later each time that it failed
-   if(rung>P.top()&&now-since>6000){const up=by(rung,-1),px=RUNGS[up][1]**2/RUNGS[rung][1]**2,room=!P.gpu||P.gpu*px<RUNGS[up][0]*.78;if(now>next[up]&&room){P.go(up,now)}else since=now-3000}
+   if(rung>P.top()&&now-since>6000){const up=by(rung,-1),px=RUNGS[up][1]**2/RUNGS[rung][1]**2,room=!P.gpu||P.gpu*px<RUNGS[up][0]*.78;if(now>next[up]&&room){if(P.shy&&(rung<=FULL||now-since<25000))P.ready=up;else P.go(up,now)}else since=now-3000}
    if(rung<P.top())P.go(P.top(),now);
    return d},
   // the phone tells how warm it is: 0 to 1, where 1 is the point at which it slows itself down
@@ -36,7 +36,7 @@ function makePace(set,store={}){
   start(r){rung=-1;P.path.length=0;P.go(clamp(r??FULL,0,RUNGS.length-1),0);hush=0;trial=false}};
  return P
 }
-const pace60=makePace((gap,scale,t,r)=>{resScale=scale;tier=t;size();try{localStorage.setItem('kaplanStep',r)}catch{}});
+const pace60=makePace((gap,scale,t,r)=>{resScale=scale;tier=t;size();try{localStorage.setItem('kaplanStep',r)}catch{}});pace60.shy=true;      // a sharper picture waits for a moment when nobody looks at the street
 // time on the graphics card, one picture in thirty, where the browser tells it
 const card=(()=>{const e=gl.getExtension('EXT_disjoint_timer_query_webgl2');let q=null,open=false,n=0;return {
  begin(){if(!e||q||open||++n%30)return;q=gl.createQuery();gl.beginQuery(e.TIME_ELAPSED_EXT,q);open=true},

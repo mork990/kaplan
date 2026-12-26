@@ -20,4 +20,7 @@ let x,y,z,yaw,pitch,idx=0,night=0,look=null,stick=null,mx=0,my=0,k={},dirty=true
   idx=i;[x,y,z,yaw,pitch]=views[i];z=eyeLevel(x,y);$('menu').close();dirty=true;reset()}
  names.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.hidden=i===4;b.onclick=()=>{choose(i);tablet.lower()};$('opts').appendChild(b)});
  async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}}catch{}}
- function size(){let dpi=Math.min(3,devicePixelRatio,Math.sqrt((opt.quality?1370000*resScale*resScale:570000)/(innerWidth*innerHeight)));cv.width=Math.round(innerWidth*dpi);cv.height=Math.round(innerHeight*dpi);gl.viewport(0,0,cv.width,cv.height);dirty=true}
+ // the page keeps its size while you look at the street; the picture inside it may get lighter without a flicker, and the page follows when nobody looks
+ function size(){
+  const far=!!night11&&night>.3&&opt.quality,shape=innerWidth+'x'+innerHeight+far+opt.quality,looks=mode!=='home'&&mode!=='result'&&!tablet?.up&&!paused();if(!pageScale||shape!==pageShape||!looks||!far)pageScale=resScale;pageShape=shape;
+  const fit=k=>Math.min(3,devicePixelRatio,Math.sqrt((opt.quality?1370000*k*k:570000)/(innerWidth*innerHeight))),dpi=fit(pageScale),d=fit(resScale),W=Math.round(innerWidth*dpi),H=Math.round(innerHeight*dpi);picW=Math.round(innerWidth*d);picH=Math.round(innerHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,cv.width,cv.height);dirty=true}

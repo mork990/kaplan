@@ -31,7 +31,10 @@ body.bare>*:not(#c){visibility:hidden!important}
 #keys{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:7px 14px;max-width:min(92vw,900px);padding:10px 18px;border-radius:14px;background:#0a0e13d8;color:#c9d3da;font-size:14px;direction:rtl;z-index:8;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}#keys.on{opacity:1;visibility:visible}#keys span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#keys kbd{font:600 13px Heebo,Arial;color:#fff;background:#ffffff1c;border-radius:6px;padding:2px 8px;direction:ltr}
 body.desk #say{counter-reset:n}body.desk #say button,body.desk #mic .lines button{counter-increment:n;position:relative}body.desk #mic .lines{counter-reset:n}body.desk #say button:after,body.desk #mic .lines button:after{content:counter(n);position:absolute;inset-inline-start:8px;top:7px;min-width:17px;font:700 11px/17px Heebo,Arial;color:#0a0e13;background:#ffffffb8;border-radius:5px;text-align:center}body.desk #mic .lines button{padding-inline-start:36px}body.desk #mic .lines button:after{top:50%;margin-top:-9px}
 
-#subs div:not(.note){background:#070b1094;border-radius:10px;padding:4px 14px 5px;box-shadow:0 0 14px 4px #070b1066}#ride.live.aside{opacity:0;pointer-events:none}
+#subs div:not(.note){background:#070b1094;border-radius:10px;padding:4px 14px 5px;box-shadow:0 0 14px 4px #070b1066}
+/* getting off the motorcycle is a blink, not a cut */
+#blink{position:fixed;inset:0;z-index:2;background:#04060a;opacity:0;pointer-events:none;transition:opacity .42s}#blink.on{opacity:1;transition:opacity .17s}
+#ride.live.aside{opacity:0;pointer-events:none}
 /* a phone is held sideways: upright there is only the request to turn it. The same condition is asked in desk.js */
 #turn{display:none}
 @media(orientation:portrait) and (pointer:coarse){

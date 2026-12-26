@@ -30,10 +30,10 @@ function rideStep(dt){
  const k=clamp(r.t/.9),p=along(r.road,r.s),h=along(r.road,Math.min(r.L,r.s+4.5)),g=along(r.road,Math.max(0,r.s-3)),to=Math.atan2(h[0]-g[0],h[1]-g[1]);if(r.turn===null)r.turn=yaw;const d=Math.atan2(Math.sin(to-r.turn),Math.cos(to-r.turn))*(1-Math.exp(-dt*(r.t<1.2?5:2.6)));r.turn+=d;yaw+=d;
  r.side=(r.side||0)+(roundOf(r,r.s)-(r.side||0))*(1-Math.exp(-dt*2.1));r.side2=(r.side2||0)+(roundOf(r,Math.min(r.L,r.s+11))-(r.side2||0))*(1-Math.exp(-dt*2.1));{const t=Math.atan2(h[0]-g[0],h[1]-g[1]);p[0]+=Math.cos(t)*r.side;p[1]-=Math.sin(t)*r.side}r.a=p[0];r.b=p[1];r.h=p[2];if(r.t<.9){x=r.from[0]+(p[0]-r.from[0])*k*k*(3-2*k);y=r.from[1]+(p[1]-r.from[1])*k*k*(3-2*k)}else{x=p[0];y=p[1]}{const s=.44*clamp((r.t-.3)/.9);x+=Math.cos(r.turn)*s;y-=Math.sin(r.turn)*s}z=p[2]+1.80+.012*Math.sin(clock*31)*clamp(r.v/9);dirty=true;rideEl.classList.toggle('aside',!sayEl.hidden);
  rideText.textContent=Math.max(0,Math.round(left))+' מ׳ · לדלג';rideBar.style.setProperty('--k',clamp(r.s/r.L));engineTone(r.v);
- if(left<=.25||r.v<.45&&r.t>3&&left<2.5)endRide()
+ if(r.out!==undefined||left<=.25||r.v<.45&&r.t>3&&left<2.5){if(r.out===undefined){r.out=0;$('blink').classList.add('on')}r.out+=dt;if(r.out>=.22)endRide()}
 }
 function endRide(){
- const r=ride,[a,b,h]=r.off||getOff(r.p);ride=null;rideEl.classList.remove('on');engine(false);setTimeout(()=>{if(!ride)rideEl.hidden=true},380);if(!nowGame())return;x=a;y=b;z=h+1.675;yaw=r.p.d;pitch=-.03;escorts=[];game.exited=true;dirty=true;
+ const r=ride,[a,b,h]=r.off||getOff(r.p);ride=null;$('blink').classList.remove('on');rideEl.classList.remove('on');engine(false);setTimeout(()=>{if(!ride)rideEl.hidden=true},380);if(!nowGame())return;x=a;y=b;z=h+1.675;yaw=r.p.d;pitch=-.03;escorts=[];game.exited=true;dirty=true;
  note('הגעת · '+r.p.name);cache();refresh();if(r.id&&game.open.some(e=>e.id===r.id&&!e.talked))toSite(r.id)
 }
 // the two motorcycles of the ride, for the pass that draws vehicles, and those who sit on them

@@ -27,9 +27,9 @@ function castFallen(){
 }
 function giveStep(dt){
  const g=game;if(!g||!dt)return;
- keepOut.length=0;
+ for(const [id,q] of rings){if(!g.open.some(e=>e.id===id)){q.k-=dt*.28;if(q.k<=0)rings.delete(id)}}
  for(const e of g.open){
-  const o=scenes[e.id]?.cordon;if(o){e.ring=steady(e.ring||0,e.crew.some(q=>q.landed)||e.reply===0?1:0,dt*.085);const [a,b]=spotOf(eventPos(e),o[0],o[1]),k=clamp(e.ring*1.7);if(e.ring>.01)keepOut.push([a,b,(o[2]+.75)*k*(2-k)])}
+  const o=scenes[e.id]?.cordon;if(o){e.ring=steady(e.ring||0,e.crew.some(q=>q.landed)||e.reply===0?1:0,dt*.085);const [a,b]=spotOf(eventPos(e),o[0],o[1]);if(e.ring>.01)rings.set(e.id,{a,b,R:o[2]+.75,k:clamp(e.ring*1.7)})}
   if(!cases[e.id].crowd)continue;const v=giveOf(e),here=present(e)[0]>0,m=here?acting(e):0,k=clamp(e.work/e.need),most=GIVE[e.id]||1.4;
   const F=e.fell,wait_=F&&(!F.done||F.halt>g.t);if(F&&!F.done){if(clock<F.at)F.at=clock;if(clock-F.at>17)liftUp(e,1)}else if(!F&&m===2&&v.press>.9&&v.line>.7&&areaOf(e.id)>0&&!cases[e.id].sit&&dist(e)<34)goDown(e,v);
   const go_=!wait_&&(m>=2&&m<5||m===6&&k>.62),to=go_?Math.max(v.line,Math.min(most,Math.floor((most*(.22+k)+.02)/STRIDE)*STRIDE)):v.line,was=v.line;
@@ -39,6 +39,7 @@ function giveStep(dt){
   const hot=clamp(((g.mood??.2)-.40)/.28);v.press=steady(v.press||0,here&&v.horse<.05&&v.water<.05?(wait_?.12:m===2?1:m===6?.2:m===5?hot*.5:hot*.85):0,dt*.33);v.shut=steady(v.shut||0,m===2&&!cases[e.id].sit?1:0,dt*.5);
   if(v.walk&&clock-stepSaid>13&&dist(e)<34&&!talking()){stepSaid=clock;const p=eventPos(e);speakUp('קצין הקו',['קו, קדימה. צעד. צעד. עצור.','מתקדמים ביחד. אף אחד לא רץ.','צעד קדימה. מגינים למעלה.'][Math.floor(clock)%3],2600,[p.u+2.7*Math.cos(p.d),p.v-2.7*Math.sin(p.d)])}
  }
+ keepOut.length=0;for(const q of rings.values())keepOut.push([q.a,q.b,q.R*q.k*(2-q.k)]);      // the street closes again slowly
  // a call that is over: whoever is still there goes home, or stays on the road if it was lost
  for(const k of [1,2,3,4]){const m=g.mob?.[k],v=m?.[2];if(!v||m[1]>1e8)continue;v.walk=0;v.press=steady(v.press||0,0,dt*.6);v.shut=steady(v.shut||0,0,dt*.5);v.horse=steady(v.horse,0,dt*.19);v.water=steady(v.water,0,dt*.5);if(!v.stay)v.out=steady(v.out,1,dt*(v.run?.085:.045))}
  for(const l of leaving)if(l.give){l.give.walk=0;if(l.ok)l.give.out=steady(l.give.out,1,dt*.045)}
@@ -61,7 +62,7 @@ function crowdSpot(q,v){
  const [a,b]=mobSpot(p,r,f);return [a,b,h,turn===null?null:Math.PI/2-(p.d+turn),go,n,shove]
 }
 // ---- a place that is closed: people are moved back to a circle, and then the tape goes round it, one post after another
-const keepOut=[],moved=(m,px,py,seed,wide=.6)=>{const a=px-m[0],b=py-m[1],r=Math.hypot(a,b);if(r>=m[2]*(1+wide))return null;const t=r>.3?Math.atan2(b,a):seed*2.4,k=m[2]+r*wide/(1+wide);return [m[0]+k*Math.cos(t),m[1]+k*Math.sin(t)]};
+const keepOut=[],rings=new Map,moved=(m,px,py,seed,wide=.6)=>{const a=px-m[0],b=py-m[1],r=Math.hypot(a,b);if(r>=m[2]*(1+wide))return null;const t=r>.3?Math.atan2(b,a):seed*2.4,k=m[2]+r*wide/(1+wide);return [m[0]+k*Math.cos(t),m[1]+k*Math.sin(t)]};
 function tapeOf(e){const o=scenes[e.id]?.cordon;if(!o||!(e.ring>.5))return [];const p=eventPos(e),[a,b]=spotOf(p,o[0],o[1]),n=Math.round(2*Math.PI*o[2]/2.6),l=[];for(let i=0;i<Math.min(n,Math.ceil(n*(e.ring-.5)*2));i++){const t=i*2*Math.PI/n-p.d+.4,r=1.3/Math.sin(Math.PI/n);l.push([a+r*Math.cos(t),b+r*Math.sin(t),p.w,t+Math.PI/2+Math.PI/n])}return l}
 // ---- the smaller crowds: a knot of people at a call, who fall back and go the other way
 const LOTS={stones:110,bridge:110,arrest:111,car_mob:111,counter:110,van_mob:111};

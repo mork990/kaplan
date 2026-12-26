@@ -16,7 +16,7 @@
    murmur=[band(347,3.8,-.3),band(596,4,.25),band(1270,6,.06)];listenX=x;listenY=y
   }
   soundCtx.resume();opt.sound=!opt.sound;
-  master.gain.setTargetAtTime(opt.sound?.67:0,soundCtx.currentTime,.085);options()
+  master.gain.setTargetAtTime(opt.sound?1.05:0,soundCtx.currentTime,.085);options()
  }
  // a step: the heel, then the sole; asphalt is dull, paving is sharper, the highway between its walls answers, grass swallows it
  const grain=(t,k,type,f,q,len,pan,to=master)=>{const c=soundCtx,s=c.createBufferSource(),g=c.createGain(),b=c.createBiquadFilter(),p=c.createStereoPanner();s.buffer=noise;b.type=type;b.frequency.value=f;b.Q.value=q;p.pan.value=pan;s.connect(b).connect(g).connect(p).connect(to);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.start(t,Math.random()*4,len+.03)};
@@ -40,6 +40,8 @@
   hiss.setTargetAtTime(.026+.046*pass+.036*road,t,.12);
   rumble.setTargetAtTime(.17+.21*pass+road*.17,t,.25)
  }
+ // a browser may put the sound to sleep, when the screen turns or a call comes in: the next touch wakes it
+ for(const e of ['pointerup','touchend','keydown'])window.addEventListener(e,()=>{if(opt.sound&&soundCtx&&soundCtx.state!=='running'&&!document.hidden)soundCtx.resume().catch(()=>{})},{capture:true,passive:true});
  document.addEventListener('visibilitychange',()=>{if(soundCtx){if(document.hidden)soundCtx.suspend();else if(opt.sound)soundCtx.resume()}});
 
  // Local campaign state. A report's coordinates are virtual locations within the level.

@@ -112,7 +112,7 @@ function keepWalking(dt){
  if(!travel||!nowGame()){
   if(greeting>0&&atLiaison()&&!look&&!mx&&!my&&Object.values(k).every(v=>!v)){
    greeting-=dt;let angle=Math.atan2(-47.51-x,6.47-y)-yaw;
-   yaw+=Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*4.2);pitch+=(-.087-pitch)*Math.min(1,dt*3.6);dirty=true
+   yaw+=clamp(Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*4.2),-dt*2.2,dt*2.2);pitch+=(-.087-pitch)*Math.min(1,dt*3.6);dirty=true
   }else greeting=0;
   return
  }
@@ -123,7 +123,7 @@ function keepWalking(dt){
  const pace=left>20?4.62:2.35;
  const ahead=along(t.path,Math.min(t.total,t.d+2.72));
  let target=Math.atan2(ahead[0]-x,ahead[1]-y),angle=Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw));
- if(!look){yaw+=angle*Math.min(1,dt*5.4);pitch+=(.035-pitch)*Math.min(1,dt*2.9)}
+ if(!look){yaw+=clamp(angle*Math.min(1,dt*5.4),-dt*2.4,dt*2.4);pitch+=(.035-pitch)*Math.min(1,dt*2.9)}
  t.d=Math.min(t.total-standoff,t.d+Math.min(.15,dt)*pace*(look?1:Math.max(.05,Math.cos(angle))));
  const next=along(t.path,t.d);
  x=next[0];y=next[1];z+=(next[2]+1.675-z)*Math.min(1,dt*15);

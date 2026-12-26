@@ -45,6 +45,8 @@ function launch(resume){
  travel=null;night=game.t<0?.58+.23*clamp(1+game.t/18):.81+.19*clamp(game.t/105);
  if(!opt.sound&&read('audio',true))try{toggleSound()}catch{}
  meetVoices().catch(()=>{});
+ // a browser without a Hebrew voice says so once, so that the silence is not a riddle
+ if(!window.KaplanAudio&&!read('mute11',0))setTimeout(()=>{if(nowGame()&&opt.sound&&read('voice',true)&&!webVoices().length){write('mute11',1);note('בדפדפן הזה אין קול עברי, ולכן הקשר מופיע בכתב בלבד',7000)}},9000);
  initRadio();autoClock=performance.now();follow(0);advance(0);refresh();cache();dirty=true
 }
 function cache(){

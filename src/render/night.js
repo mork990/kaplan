@@ -48,7 +48,7 @@ async function createNight(){
  }
  function drop(o){if(!o)return;for(const f of o.steps||[])gl.deleteFramebuffer(f);for(const t of o.tex||[])gl.deleteTexture(t);for(const r of o.rb||[])gl.deleteRenderbuffer(r);gl.deleteFramebuffer(o.f)}
  function resize(){
-  {const key=tier+(cfg.aa?0:10);if(w===cv.width&&h===cv.height&&key===madeFor)return;w=cv.width;h=cv.height;madeFor=key}drop(msaa);drop(resolved);drop(mirror);chain.forEach(drop);chain=[];msaa=null;
+  {const key=tier+(cfg.aa?0:10);if(w===picW&&h===picH&&key===madeFor)return;w=picW;h=picH;madeFor=key}drop(msaa);drop(resolved);drop(mirror);chain.forEach(drop);chain=[];msaa=null;
   const list=gl.getInternalformatParameter(gl.RENDERBUFFER,HDR,gl.SAMPLES);samples=opt.quality&&cfg.aa&&tier<1&&list&&list.length?Math.min(4,list[0]):0;
   const c=target(unit.hdrMain,w,h,HDR,4),d=target(unit.depth,w,h,gl.DEPTH_COMPONENT24,1,gl.NEAREST);resolved={f:fbo(c,d),tex:[c,d],steps:steps(c,4)};
   if(samples>1){const f=gl.createFramebuffer(),rc=gl.createRenderbuffer(),rd=gl.createRenderbuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);for(const [r,fmt,a] of [[rc,HDR,gl.COLOR_ATTACHMENT0],[rd,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT]]){gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples,fmt,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,r)}msaa={f,rb:[rc,rd]};if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){drop(msaa);msaa=null;samples=0}}

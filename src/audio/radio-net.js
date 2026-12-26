@@ -53,11 +53,11 @@ const SAID=[[/חפ״ק/g,'חַפָּק'],[/יס״מ/g,'יָסָם'],[/מג״ב/g
 const aloud=t=>SAID.reduce((s,[a,b])=>s.replace(a,b),t);
 // the voices of the browser, the most natural first; kept apart as women and men where the name tells
 const NATURAL=/natural|neural|online|premium|enhanced|siri/i,WOMAN=/hila|carmit|female|heb|hec/i,MAN=/avri|asaf|male|hed|hee/i;
-const webVoices=()=>{const l=(window.speechSynthesis?.getVoices?.()||[]).filter(v=>/^(he|iw)(-|$)/i.test(v.lang)&&(v.localService||opt.netVoice!==false));return l.sort((a,b)=>NATURAL.test(b.name)-NATURAL.test(a.name))};
+const webVoices=()=>{const l=(window.speechSynthesis?.getVoices?.()||[]).filter(v=>/^(he|iw)([-_]|$)/i.test(v.lang)&&(v.localService||opt.netVoice!==false));return l.sort((a,b)=>NATURAL.test(b.name)-NATURAL.test(a.name))};
 function webVoice(m){
  try{
   const line=aloud(m.line),she=HER.test(m.who);if(window.KaplanAudio?.ready?.()){window.KaplanAudio.tell(line,she?1.06:.92);return true}
   const engine=window.speechSynthesis,all=webVoices();if(!all.length)return false;const best=NATURAL.test(all[0].name)?all.filter(v=>NATURAL.test(v.name)):all,own=best.filter(v=>(she?WOMAN:MAN).test(v.name)),v=(own.length?own:best)[([...m.who].reduce((n,c)=>n*31+c.charCodeAt(0)|0,7)>>>0)%(own.length||best.length)];
-  const q=new SpeechSynthesisUtterance(line),h=[...m.who].reduce((n,c)=>n*31+c.charCodeAt(0)|0,3)>>>0;q.lang='he-IL';q.voice=v;q.rate=m.street?1.02:1.10+.07*(h%5)/4;q.pitch=(own.length?1:she?1.12:.86)*(.94+.12*((h>>4)%7)/6);engine.speak(q);return true
+  const q=new SpeechSynthesisUtterance(line),h=[...m.who].reduce((n,c)=>n*31+c.charCodeAt(0)|0,3)>>>0;q.lang=v.lang.replace('_','-');q.voice=v;q.rate=m.street?1.02:1.10+.07*(h%5)/4;q.pitch=(own.length?1:she?1.12:.86)*(.94+.12*((h>>4)%7)/6);if(engine.paused)engine.resume();engine.speak(q);return true
  }catch{return false}
 }
