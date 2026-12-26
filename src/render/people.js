@@ -5,7 +5,7 @@ const peopleRaw="@@b64:assets/people/people.gz@@",peopleBody=@@webps:assets/peop
 // packed data is either base64 inside the page or, in the web build, the address of a file beside it
 async function packed(s){
  if(!s.startsWith('file:'))return Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- const r=await fetch(s.slice(5));if(!r.ok)throw Error('קובץ חסר: '+s.slice(5));
+ const r=await fetch(s.slice(5),{cache:'no-cache'});if(!r.ok)throw Error('קובץ חסר: '+s.slice(5));
  const parts=[],read=r.body.getReader();for(let v;!(v=await read.read()).done;){parts.push(v.value);packed.got=(packed.got||0)+v.value.length;const l=$('load');if(l)(l.querySelector('i')||l.firstElementChild.appendChild(document.createElement('i'))).textContent=' '+(packed.got/1e6).toFixed(1)+' MB'}
  return new Uint8Array(await new Blob(parts).arrayBuffer())
 }

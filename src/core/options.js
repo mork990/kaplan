@@ -19,5 +19,5 @@ let x,y,z,yaw,pitch,idx=0,night=0,look=null,stick=null,mx=0,my=0,k={},dirty=true
   if(nowGame()&&game.loc&&i!==game.loc[5])return;for(const [j,b] of [...$('opts').children].entries())b.classList.toggle('active',j===i);
   idx=i;[x,y,z,yaw,pitch]=views[i];z=eyeLevel(x,y);$('menu').close();dirty=true;reset()}
  names.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.hidden=i===4;b.onclick=()=>{choose(i);tablet.lower()};$('opts').appendChild(b)});
- async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}}
+ async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}}catch{}}
  function size(){let dpi=Math.min(3,devicePixelRatio,Math.sqrt((opt.quality?1370000*resScale*resScale:570000)/(innerWidth*innerHeight)));cv.width=Math.round(innerWidth*dpi);cv.height=Math.round(innerHeight*dpi);gl.viewport(0,0,cv.width,cv.height);dirty=true}

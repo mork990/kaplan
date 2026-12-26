@@ -67,7 +67,11 @@ def site():
     for f in extra.glob('*.png'): shutil.copy(f, out / f.name)
     page = (out / 'index.html').read_text('utf8'); head = ('<link rel=manifest href=manifest.webmanifest><link rel=icon href=icon-192.png><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#05070a">'
         '<meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><meta name=apple-mobile-web-app-title content="קפלן">'
-        "<script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>")
+        "<script>if('serviceWorker'in navigator&&location.protocol!=='file:'){const s=navigator.serviceWorker;"
+        # whoever has a copy asks which version is out, and before a shift starts takes the new one at once. The browser's own check can come a minute late
+        "if(s.controller)fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{const n=(/kaplan-[\\w.-]+/.exec(t)||[])[0],l=await caches.keys(),h=document.getElementById('hud');"
+        "if(!n||l.includes(n)||h&&!h.hidden||sessionStorage.getItem('fresh')===n)return;sessionStorage.setItem('fresh',n);for(const k of l)if(k.startsWith('kaplan-'))await caches.delete(k);await(await s.getRegistration())?.unregister();location.reload()}).catch(()=>{});"
+        "addEventListener('load',()=>s.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}</script>")
     (out / 'index.html').write_text(page.replace('</title>', '</title>' + head, 1), 'utf8')
     (out / 'manifest.webmanifest').write_text(json.dumps(dict(name='לילה בקפלן', short_name='קפלן', description='סימולציה של פיקוד על הפגנת לילה בצומת קפלן. תרחיש בדיוני.', lang='he', dir='rtl', id='kaplan', start_url='./', scope='./', display='fullscreen', display_override=['fullscreen', 'standalone'], orientation='landscape',
         background_color='#05070a', theme_color='#05070a', icons=[dict(src=f'icon-{n}.png', sizes=f'{n}x{n}', type='image/png', purpose=p) for n in (192, 512) for p in ('any', 'maskable')]), ensure_ascii=False, indent=1), 'utf8')

@@ -1,7 +1,9 @@
 // The same game in a browser: on a computer the mouse looks and the keys walk; on a phone the picture fills the screen; nowhere does the screen go dark.
 const inApp=!!window.KaplanAudio,computer=!inApp&&matchMedia('(hover:hover) and (pointer:fine)').matches,alone=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true;
 const canFull=()=>!inApp&&!alone()&&!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
-async function goFull(){if(!canFull()||document.fullscreenElement)return;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation?.lock?.('landscape')}catch{}}
+async function goFull(){if(inApp)return;try{if(canFull()&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation?.lock?.('landscape')}catch{}}
+// the game is played sideways. Held upright it waits behind a page that asks to turn the phone, and turns the picture itself where the browser lets it
+{const held=matchMedia('(orientation:portrait) and (pointer:coarse)'),turnEl=$('turn'),b=turnEl.querySelector('button'),look_=()=>{document.body.classList.toggle('upright',held.matches);reset();dirty=true};held.addEventListener('change',look_);look_();b.hidden=!screen.orientation?.lock||!(canFull()||alone());b.onclick=()=>goFull()}
 let awake=null;
 async function stayAwake(){if(inApp||document.hidden||awake&&!awake.released)return;try{awake=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode!=='home')stayAwake()});

@@ -1,5 +1,5 @@
 const panel=$('panel'), homeEl=$('home');
-let paused=()=>!!document.querySelector('.dlg[open]')||document.hidden;
+let paused=()=>document.hidden||document.body.classList.contains('upright')||!!document.querySelector('.dlg[open]');
 function sheet(name,html,back=''){
  reset();panel.dataset.page=back;panel.innerHTML='<div class="top"><div class="cap">'+name+'</div><button id="closeSheet" aria-label="סגירה">×</button></div>'+html;
  if(!panel.open)panel.showModal();panel.scrollTop=0;$('closeSheet').onclick=closeRadio
