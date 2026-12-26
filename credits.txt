@@ -1,0 +1,49 @@
+KAPLAN   /   TEL AVIV • street study 01
+All model distances are in metres. Origin WGS84 (32.0734 N, 34.79037 E).
+X east, Y north (Israel TM Grid EPSG:2039), Z up; local level Z=0, not elevation.
+Tel Aviv–Yafo Municipality GIS / data source, not an endorsement.
+https://gisn.tel-aviv.gov.il/
+https://www.tel-aviv.gov.il/Transparency/Documents/רישיון%20לשימוש%20במידע%20-%20עיריית%20תל-אביב-יפו.pdf
+City layers 513 buildings; 550 bridge centerline; 543 lamp locations; 574 tree canopy 2024.
+WM/IView2Ortho2026WM used for ground plan tracing. No aerial image included.
+Azrieli Group building heights https://azrieligroup.com/properties/azrieli-towers-tel-aviv/
+© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright
+OSM outlines used in Sarona and HaYovel building details, not a routing map.
+This is an independent artist's interpretation, not a survey. Road markings, slopes, street objects,
+materials, construction, backdrop, and the bridge profile are simplified or illustrative.
+The playable boundary covers only part of the model. Exteriors only.
+Edition 02 • Approximate street grade based on municipal topographic raster 456. Actual road elevation has not been surveyed. The new Z axis is local and relative to the intersection.
+Materials and sky from Poly Haven, CC0, https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/concrete_tiles_02
+Cars and buses are illustrative, stationary, and placed solely for visual scale.
+Edition 03 • Kaplan, Begin and the HaShalom interchange
+City source: 2026 orthophoto WM/IView2Ortho2026WM, 513 and 543 layers, external massing and urban furniture.
+© OpenStreetMap contributors. Road alignment data (ODbL) https://www.openstreetmap.org/copyright
+This interpretation of the public realm is illustrative, independent and not for real-world navigation. 
+The demonstration is fictional. Its signs, attendance and scene dressing are artistic choices.
+Railway, traffic, overpasses and changing ground heights are simplified for mobile hardware.
+Traffic and waving flags run in the standalone HTML edition. Blender and GLB contain static meshes.
+Edition 04 • Wet street study, canopy structures and public transport
+City of Tel Aviv–Yafo GIS, layer 956, Ministry of Transport stop positions, orthophoto 2026.
+New material maps (Poly Haven, CC0) https://polyhaven.com/a/concrete_wall_004 and https://polyhaven.com/a/asphalt_track
+The stop locations provided references. The canopy and public entrance appearance, weather, sign text, people and poses are artistic interpretations. Reflections and atmospheric effects are in the web viewer.
+Edition 05 • Kaplan crosswalk
+22 additional original pedestrians on six paths. Footfall timings and paths are illustrative.
+The mobile edition uses vertex animation for gait and moving shadows. Android uses a local WebView. Synthesized optional audio. The Unity import, Blender and GLB contain still meshes.
+
+Edition 06 • Kaplan at street level
+The bus, display number, waiting location and metalwork are original illustrative models, not observations of a transit service. Hand-built weathering, shader reflections, daylight direction, contact shading and people are art direction for the game. Access routes and slopes have not been newly surveyed.
+
+Edition 07 · Night at Kaplan
+The demonstration in the game draws on public reporting about 12 December 2026. Fictional civilian and responder characters, dialogue, scenarios, signs and outcomes. No affiliation with or endorsement by public agencies. See the in-game story for reporting references.
+
+Edition 09 · Night at Kaplan
+The individual face textures are from a synthetic casting sheet made for this game. All people are fictional. The mobile cast, clothing and accessories are original procedural meshes. Localized character animation, color grading, night lighting, simplified screen-space occlusion and the optional early meeting are new. Game locations are artistic approximations. The accompanying Blender file is an editable static cast collection with two packed texture sources. The browser shaders, dynamic markings, poses and animation are built in the game runtime.
+
+Edition 11 · Proof section
+Night lighting computed offline with our own ray tracer from the lamp positions already in the model.
+Bodies, skins, hair and clothes: MakeHuman / MPFB data, CC0 1.0 (makehumancommunity.org). Assembled, painted and simplified by our own tools.
+Standing, talking and walking motion: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+All people, slogans and events are fictional.

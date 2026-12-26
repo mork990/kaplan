@@ -1,0 +1,114 @@
+<!DOCTYPE html><html dir=rtl lang=he><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>לילה בקפלן • 11</title>
+<style>
+@@part:src/style.css@@
+@@part:src/tablet.css@@
+ </style>
+<canvas id=c></canvas>
+<div id="hud" hidden>
+ <div id="say" hidden></div><div id="mic" hidden></div>
+</div>
+<div id="tab" class="boot"><div id="tabBar"><b id="tabTime">20:30</b><span id="tabName">מפקד 01</span><div id="tabRx"></div><div id="tabSig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></div><div id="tabBat"></div></div>
+<div id="tabDock"><button data-app="pMap"><svg viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>מפה<em></em></button><button data-app="pRadio"><svg viewBox="0 0 24 24"><path d="M9 8V2M7 8h10v13H7zM10 12h4M10 15h4M10 18h1M13 18h1"/></svg>קשר<em></em></button><button data-app="pTeams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.6-6.4 6-6.4s6 2.4 6 6.4M16 5.2a3 3 0 0 1 0 5.8M17.5 14c2.2.7 3.5 2.8 3.5 6"/></svg>כוחות<em></em></button><button data-app="pCams"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/></svg>אוויר<em></em></button><button data-app="pSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg>הגדרות<em></em></button></div>
+<div id="tabMain">
+<div class="page" id="pMap"><canvas id="tmap"></canvas><div id="osm">© OpenStreetMap · עיריית ת״א–יפו</div><div id="card"></div><div id="squad"></div></div>
+<div class="page" id="pRadio" hidden></div><div class="page" id="pTeams" hidden></div>
+<div class="page" id="pCams" hidden><div id="camBox"><canvas id="cam" width="480" height="270"></canvas><div id="camHud"></div><div class="bar_"><span id="camName"></span><u>● REC</u><span id="camTime"></span></div></div><div id="camList"></div><div id="camSteer"></div></div>
+<div class="page" id="pSet" hidden></div>
+<div id="home" hidden>
+ <canvas id="homeMap" width="800" height="500"></canvas><div class="hero">
+  <div class="cap" id="label">תל אביב־יפו &nbsp; / &nbsp; מוצ״ש &nbsp; 12.12.26</div>
+  <h1>לילה <em>בקפלן</em></h1>
+  <div class="sub">מפקד האירוע <i></i> משטרת ישראל <i></i> גוף ראשון</div>
+  <p id="brief">עשרים אלף איש בדרך לקפלן. שש גזרות, שלושים ואחד צוותים, רחפן ומסוק, והכול עובר דרכך.</p>
+  <div id="badges"></div>
+  <div id="startRow"><button class="main" id="start">התחלת משמרת</button><button id="hard" hidden>אתגר</button></div>
+  <button id="hours">להתחיל מאמצע הלילה</button>
+  <div class="links"><button id="tour">סיור חופשי</button><button id="guide">איך משחקים</button><button id="story">הסיפור האמיתי</button></div>
+ </div>
+</div>
+<div id=prefs class="dlg"><h3>תצוגה, קול ושליטה</h3><button id=weather></button><button id=sound></button><button id=voice></button><button id=netvoice></button><button id=quality></button><button id=smooth></button><button id=gather></button><button id=motion></button><button id=hand></button><button id=revwalk></button><button id=revlook></button><button class="main" onclick="prefs.close()">חזרה</button></div>
+<div id=menu class="dlg"><h3>נקודות תצפית</h3><div id=opts></div><button class="main" onclick="menu.close()">חזרה</button></div>
+<div id=info class="dlg"><h3>מקורות ומידע</h3><p>מודל עצמאי לפי תצלום אוויר עירוני מ־2026, נתוני מבנים, גשרים, תאורה וחופות עצים. כיוון השיפוע לפי תבליט עירוני. התנועה באיילון והרכבת מונפשות. ההתקהלות והשלטים דמיוניים. הולכי רגל חוצים את הצומת ונעים לאורך הרחוב. לדמויות ברחבה יש תנועות גוף קלות. כלי הרכב מחוץ לאיילון עומדים במקומם. פרטי הרחוב, החזיתות, השיפועים והרקע משוערים. אין להשתמש במודל לניווט או למדידה.</p><p>מקורות המידע<br><a href="https://gisn.tel-aviv.gov.il/" target=_blank>עיריית תל אביב–יפו</a> · <a href="https://www.tel-aviv.gov.il/Transparency/Documents/רישיון%20לשימוש%20במידע%20-%20עיריית%20תל-אביב-יפו.pdf" target=_blank>רישיון</a><br><a href="https://www.openstreetmap.org/copyright" target=_blank>© OpenStreetMap contributors · ODbL</a><br><a href="https://azrieligroup.com/properties/azrieli-towers-tel-aviv/" target=_blank>קבוצת עזריאלי</a><br><a href="https://polyhaven.com/license" target="_blank">Poly Haven · CC0</a></p><p>האנשים, התנועה המוקלטת שלהם והסוסים לקוחים מ־<a href="https://github.com/microsoft/Microsoft-Rocketbox" target=_blank>Microsoft Rocketbox</a> (רישיון MIT). המדים, הכיתובים, צבעי הבגדים והליכת הסוסים נוספו כאן. הידיים שמחזיקות את הטאבלט: MakeHuman · CC0.</p><details><summary>נוסח רישיון MIT של Rocketbox</summary><p dir=ltr style="text-align:left;font-size:.72em">MIT License<br><br>Copyright (c) 2020 Microsoft<br><br>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br><br>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br><br>THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></details><button onclick="info.close()">חזרה לסיור</button></div>
+<div id="panel" class="dlg"></div>
+<div id="result" class="dlg"></div>
+</div><div id="ghost" hidden></div><div id="tabLow"><svg viewBox="0 0 24 24"><path d="M12 2.2 20 21l-8-4.4L4 21z"/></svg><b></b><span></span></div><div id="tabGlass"></div></div>
+<div id="scope"></div><div id="seek"></div><div id="ride" hidden><b></b><span></span><i></i></div><div id="thumb"></div><div id="subs"><div class="note"></div><div></div><div></div></div>
+<div id=load><div><b>קפלן</b> &nbsp; / &nbsp; תל אביב<br><br>טוען את קפלן, בגין ואיילון…</div></div>
+<script>
+@@part:src/core/setup.js@@
+@@part:src/core/assets.js@@
+@@part:src/core/shader.js@@
+@@part:src/core/boot.js@@
+@@part:src/data/batches.js@@
+@@part:src/render/mesh.js@@
+@@part:src/render/screens.js@@
+@@part:src/render/targets.js@@
+@@part:src/data/ground.js@@
+@@part:src/core/ground.js@@
+@@part:src/core/pace.js@@
+@@part:src/core/options.js@@
+@@part:src/data/routes.js@@
+@@part:src/render/city-pass.js@@
+@@part:src/data/walkers.js@@
+@@part:src/data/cells.js@@
+@@part:src/render/panes.js@@
+@@part:src/render/people-pass.js@@
+@@part:src/data/lights.js@@
+@@part:src/render/glow.js@@
+@@part:src/render/mirror.js@@
+@@part:src/render/film.js@@
+@@part:src/data/lamps.js@@
+@@part:src/data/far-lamps.js@@
+@@part:src/render/people.js@@
+@@part:src/render/mass.js@@
+@@part:src/render/flow.js@@
+@@part:src/render/things.js@@
+@@part:src/render/stage.js@@
+@@part:src/render/flares.js@@
+@@part:src/render/rain.js@@
+@@part:src/render/night.js@@
+@@part:src/render/gear.js@@
+@@part:src/render/frame.js@@
+@@part:src/audio/street.js@@
+@@part:src/game/campaign.js@@
+@@part:src/data/road-bank.js@@
+@@part:src/game/forces.js@@
+@@part:src/game/events.js@@
+@@part:src/game/air.js@@
+@@part:src/data/cuts.js@@
+@@part:src/data/crowd.js@@
+@@part:src/audio/crowd.js@@
+@@part:src/render/monitor.js@@
+@@part:src/data/route-bank.js@@
+@@part:src/game/paths.js@@
+@@part:src/ui/panels.js@@
+@@part:src/ui/hud.js@@
+@@part:src/game/movement.js@@
+@@part:src/game/orders.js@@
+@@part:src/render/forces-cast.js@@
+@@part:src/render/deeds.js@@
+@@part:src/game/push.js@@
+@@part:src/render/cast.js@@
+@@part:src/ui/voice.js@@
+@@part:src/models/units.js@@
+@@part:src/render/horses.js@@
+@@part:src/audio/radio-net.js@@
+@@part:src/audio/voices.js@@
+@@part:src/render/street-units.js@@
+@@part:src/game/radio.js@@
+@@part:src/ui/tablet.js@@
+@@part:src/game/scenes.js@@
+@@part:src/game/command.js@@
+@@part:src/game/handset.js@@
+@@part:src/game/special.js@@
+@@part:src/game/doctrine.js@@
+@@part:src/game/horn.js@@
+@@part:src/game/table.js@@
+@@part:src/game/spot.js@@
+@@part:src/game/ride.js@@
+@@part:src/game/spoken.js@@
+@@part:src/game/proof.js@@
+@@part:src/game/bench.js@@
+@@part:src/ui/desk.js@@
+@@part:src/core/loop.js@@
+</script></html>
